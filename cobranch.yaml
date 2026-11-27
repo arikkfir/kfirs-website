@@ -33,6 +33,13 @@ jobs:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {memory: 128Mi}
 delivery:
+  # main goes to the hub's namespace kfirs-website, through the account that changes that namespace alone, whose
+  # kubeconfig is organization secret hub-kubeconfig. The hub routes www.kfirs.com and kfirs.com to it.
+  targets:
+    production:
+      branches: [main]
+      cluster: 01a21eee-4366-70dd-bff5-de8b1b5e9063
+      namespace: kfirs-website
   # What every target applies: www's kustomization, the Caddy that serves www/site/.
   roots:
     - path: www
