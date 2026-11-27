@@ -40,7 +40,10 @@ delivery:
       branches: [main]
       cluster: 01a21eee-4366-70dd-bff5-de8b1b5e9063
       namespace: kfirs-website
-  # What every target applies: www's kustomization, the Caddy that serves www/site/.
+  # What every target applies: www's kustomization, the Caddy that serves www/site/; and each target's own route.
   roots:
     - path: www
+      kustomize: {}
+    - path: routes/production
+      targets: [production]
       kustomize: {}
