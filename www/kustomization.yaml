@@ -1,0 +1,80 @@
+# What Cobranch's delivery applies for every target (/cobranch.yaml, delivery.roots): the Caddy that serves site/, in the
+# environment's namespace, and its route for www.kfirs.com and kfirs.com. Each ConfigMap takes a hash of its files in
+# its name, so a change to the site or the Caddyfile rolls the Deployment out. A ConfigMap holds at most 1 MiB, so the
+# pages, the photos and the Helm charts are one each; a new file of site/ goes in its list here.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - manifests/deployment.yaml
+  - manifests/service.yaml
+  - manifests/pod-disruption-budget.yaml
+  - manifests/network-policy.yaml
+  - manifests/http-route.yaml
+configMapGenerator:
+  - name: website-config
+    files:
+      - Caddyfile
+    options:
+      labels:
+        app.kubernetes.io/name: website
+  - name: website-pages
+    files:
+      - site/index.html
+      - site/about.html
+      - site/404.html
+      - site/style.css
+      - site/feed.xml
+      - site/robots.txt
+      - blog-index.html=site/blog/index.html
+      - blog-2019-02-01-launch.html=site/blog/2019/02/01/launch.html
+    options:
+      labels:
+        app.kubernetes.io/name: website
+  - name: website-assets
+    files:
+      - site/assets/GitHub-Mark-120px-plus.png
+      - site/assets/In-2C-128px-TM.png
+      - site/assets/adi.jpg
+      - site/assets/arik.jpg
+      - site/assets/arik_and_adi.jpg
+      - site/assets/arik_and_adi_and_julie_yacht.jpg
+      - site/assets/arik_and_adi_and_julie_yacht2.jpg
+      - site/assets/arik_and_adi_bed.jpg
+      - site/assets/arik_and_adi_u2.jpg
+      - site/assets/arik_and_julie.jpg
+      - site/assets/julie.jpg
+      - site/assets/kf.png
+    options:
+      labels:
+        app.kubernetes.io/name: website
+  - name: website-charts
+    files:
+      - site/charts/index.yaml
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev10_a7b1114.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev11_9f00858.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev12_265f708.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev13_e0ca9d1.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev14_31d924f.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev15_0bffc20.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev16_81d693f.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev17_cb05a18.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev18_edcc68a.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev19_0736ebb.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev1_0519b15.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev20_a8e35a2.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev21_f701806.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev22_79af70a.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev2_bb2ccb5.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev3_0fd0e5b.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev4_01c2766.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev5_410fc4c.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev6_8874c6d.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev7_704f0ed.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev8_7108b2d.tgz
+      - site/charts/traefik-google-oidc-auth-0.0.0-dev9_5c4d50e.tgz
+      - site/charts/traefik-google-oidc-auth-v0.0.1.tgz
+      - site/charts/traefik-google-oidc-auth-v0.1.0.tgz
+      - site/charts/traefik-google-oidc-auth-v0.2.0.tgz
+    options:
+      labels:
+        app.kubernetes.io/name: website

@@ -1,0 +1,39 @@
+# Cobranch's settings for this repository: what a merge into main needs, and the jobs pushes run.
+branches:
+  main:
+    requires:
+      annotations: [ci/site]
+jobs:
+  # ci/site checks what Caddy serves, in two containers side by side: that Caddy takes the Caddyfile, and that every
+  # local link of every page names a file of the site, which a ConfigMap of www/kustomization.yaml holds.
+  ci/site:
+    on:
+      push: {}
+    timeout: 10m
+    pod:
+      containers:
+        - name: links
+          image: docker.io/library/python:3.14.0-slim
+          command: [python3, -I, scripts/check_site.py, www]
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+        - name: caddyfile
+          image: docker.io/library/caddy:2.11.7-alpine
+          # The image's binary carries a file capability, which a run's container, holding none, may not exec: a copy
+          # carries none.
+          command: [sh, -c, "cp /usr/bin/caddy /tmp/caddy && exec /tmp/caddy validate --config www/Caddyfile --adapter caddyfile"]
+          # Caddy keeps its state under these; the run's user can't write the image's own.
+          env:
+            - name: XDG_CONFIG_HOME
+              value: /tmp/config
+            - name: XDG_DATA_HOME
+              value: /tmp/data
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+delivery:
+  # What every target applies: www's kustomization, the Caddy that serves www/site/.
+  roots:
+    - path: www
+      kustomize: {}
