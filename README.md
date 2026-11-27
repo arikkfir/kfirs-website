@@ -1,6 +1,6 @@
 # KFIRS website
 
-The family's website, [www.kfirs.com](https://www.kfirs.com): who we are, and a blog. It moved here from GitHub Pages in November 2026, with the same pages and photos, as plain static files instead of Jekyll.
+[www.kfirs.com](https://www.kfirs.com): Arik Kfir and KFIRS, the software house, for prospective clients. One static page, served by Caddy. The site moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
 
 This repository is hosted on Cobranch, and its changes go through Cobranch's branches, jobs and delivery.
 
@@ -9,7 +9,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 | Path                     | What it holds                                                                                                   |
 |--------------------------|-----------------------------------------------------------------------------------------------------------------|
 | `www/site/`              | The pages, as static files: no build step, no scripts                                                           |
-| `www/site/assets/`       | The photos and icons the pages show                                                                             |
+| `www/site/assets/`       | The icon the pages show                                                                                         |
 | `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                         |
 | `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves the site on port 8080, and redirects `kfirs.com` to `www.kfirs.com` |
 | `www/kustomization.yaml` | What delivery applies: the Caddy, its ConfigMaps of the site's files, and the route                             |
@@ -19,7 +19,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 
 ## Changing the site
 
-Edit the pages under `www/site/`; the header, photo strip and footer are repeated in each page. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a page under a directory also needs its path in the Deployment's `pages` volume), or `ci/site` fails. Each ConfigMap holds at most 1 MiB, so keep photos small: about 400 px wide for the strip, 640 px for the cards.
+Edit the pages under `www/site/`: `index.html` is the whole site, `404.html` repeats its header, and `style.css` holds every style, light and dark. The site runs no scripts and loads nothing from other origins, which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a page under a directory also needs an `items` path in the Deployment's `pages` volume), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
 
 Check it locally:
 

@@ -3,36 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found</title>
+  <title>Not found · KFIRS</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  <link rel="icon" href="/assets/kf.png">
-  <link rel="alternate" type="application/atom+xml" title="KFIRS" href="/feed.xml">
 </head>
 <body>
-  <header class="bar">
-    <a class="brand" href="/"><img src="/assets/kf.png" alt="">KFIRS</a>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/blog/">Blog</a>
-      <a href="/about.html">About</a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="KFIRS, home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-text">KFIRS</span>
+      </a>
+    </div>
   </header>
-  <main>
-    <aside>
-      <img src="/assets/arik_and_adi_u2.jpg" alt="">
-      <img src="/assets/arik_and_julie.jpg" alt="">
-      <img src="/assets/arik_and_adi.jpg" alt="">
-      <img src="/assets/arik_and_adi_and_julie_yacht.jpg" alt="">
-      <img src="/assets/arik_and_adi_bed.jpg" alt="">
-    </aside>
-    <article>
-      <div class="not-found">
-        <h1>404</h1>
-        <p><strong>Page not found :(</strong></p>
-        <p>The requested page could not be found.</p>
-      </div>
-    </article>
+  <main class="section notfound">
+    <div class="wrap">
+      <p class="kicker">404</p>
+      <h1>This page isn't here.</h1>
+      <p class="lede">The site has a new home page with everything on it.</p>
+      <div class="actions"><a class="btn btn-primary" href="/">Go to the home page</a></div>
+    </div>
   </main>
-  <footer class="bar">&copy; 2019 to Arik Kfir</footer>
 </body>
 </html>
