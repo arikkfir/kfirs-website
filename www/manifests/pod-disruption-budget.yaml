@@ -1,0 +1,12 @@
+# One replica at a time may be evicted (node upgrades, drains, scale-down); the other keeps serving.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: website
+  labels:
+    app.kubernetes.io/name: website
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: website

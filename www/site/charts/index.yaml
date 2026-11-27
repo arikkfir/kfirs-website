@@ -1,0 +1,454 @@
+apiVersion: v1
+entries:
+  traefik-google-oidc-auth:
+  - apiVersion: v2
+    appVersion: v0.2.0
+    created: "2022-11-25T13:11:46.793033801Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 1e36fbf276b8d4fa999647feb2f07239f8d682fb0d9977f6a8b440b12b51b726
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-v0.2.0.tgz
+    version: v0.2.0
+  - apiVersion: v2
+    appVersion: v0.1.0
+    created: "2022-11-25T13:11:46.792597699Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 5f36b376fcc95153410942100e0069872991b998f6bc33a63947dea4515f821f
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-v0.1.0.tgz
+    version: v0.1.0
+  - apiVersion: v2
+    appVersion: v0.0.1
+    created: "2022-11-25T13:11:46.792171496Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: aa332b036f410ca5e3551fe28e45f47bf2ab662b2b7e449004285304131c119a
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-v0.0.1.tgz
+    version: v0.0.1
+  - apiVersion: v2
+    appVersion: 5c4d50e
+    created: "2022-11-25T13:11:46.791710394Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 321a88b1f7b657af3e240acc6b544fe241eb84a4815d3cc39b4bc8e7df32f744
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev9_5c4d50e.tgz
+    version: 0.0.0-dev9+5c4d50e
+  - apiVersion: v2
+    appVersion: 7108b2d
+    created: "2022-11-25T13:11:46.788318478Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 0c5e17ce1da7971e875d57fb759880844cf25fa6626c778d74cffca6e7eb2967
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev8_7108b2d.tgz
+    version: 0.0.0-dev8+7108b2d
+  - apiVersion: v2
+    appVersion: 704f0ed
+    created: "2022-11-25T13:11:46.787862676Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 8d3fb2dc4eb70bd879a993c2f81543796b7bd66cb5a2166aad672827ef667b55
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev7_704f0ed.tgz
+    version: 0.0.0-dev7+704f0ed
+  - apiVersion: v2
+    appVersion: 8874c6d
+    created: "2022-11-25T13:11:46.787102672Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 8d4d23535d452db0bec888b5e837f981510ba6b26349012da5d63f54b841e905
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev6_8874c6d.tgz
+    version: 0.0.0-dev6+8874c6d
+  - apiVersion: v2
+    appVersion: 410fc4c
+    created: "2022-11-25T13:11:46.786513169Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 4518eee18479923401b684ae63ff1372d3d9cd6e1e15f997cd21cef6c68dfc65
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev5_410fc4c.tgz
+    version: 0.0.0-dev5+410fc4c
+  - apiVersion: v2
+    appVersion: 01c2766
+    created: "2022-11-25T13:11:46.786001367Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 5cad0326afbbec71682e23952f999540ac2635ed0b94a16ce302eab3cdeb92f0
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev4_01c2766.tgz
+    version: 0.0.0-dev4+01c2766
+  - apiVersion: v2
+    appVersion: 0fd0e5b
+    created: "2022-11-25T13:11:46.785354564Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 2bc69dc36e1bec1781c3a010575192bc0d8579b14c6abf3f52901b01df1010eb
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev3_0fd0e5b.tgz
+    version: 0.0.0-dev3+0fd0e5b
+  - apiVersion: v2
+    appVersion: 79af70a
+    created: "2022-11-25T13:11:46.78452396Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 074ffd33358d70b0242d2946e8e1ebc725ea969f688031198912c570d9269156
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev22_79af70a.tgz
+    version: 0.0.0-dev22+79af70a
+  - apiVersion: v2
+    appVersion: f701806
+    created: "2022-11-25T13:11:46.784106158Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 168a2256666d60169c30f56d53661887865146fa39cad07b942b7d03fda758c8
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev21_f701806.tgz
+    version: 0.0.0-dev21+f701806
+  - apiVersion: v2
+    appVersion: a8e35a2
+    created: "2022-11-25T13:11:46.783729956Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: f99f01cb78cc99aae178c3c6984c68bf89a0a6933b7f459c88c7ec1f41c0b1b1
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev20_a8e35a2.tgz
+    version: 0.0.0-dev20+a8e35a2
+  - apiVersion: v2
+    appVersion: bb2ccb5
+    created: "2022-11-25T13:11:46.782796051Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 14a9383f03f32fb983947067e57d8b24f9f99233e40288c2bcd49da0576a6891
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev2_bb2ccb5.tgz
+    version: 0.0.0-dev2+bb2ccb5
+  - apiVersion: v2
+    appVersion: 0736ebb
+    created: "2022-11-25T13:11:46.782372749Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: eb32bb9cf63eacf7605133a574f975306f5d0e1f48c205bd3b26fbb49a31e4c7
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev19_0736ebb.tgz
+    version: 0.0.0-dev19+0736ebb
+  - apiVersion: v2
+    appVersion: edcc68a
+    created: "2022-11-25T13:11:46.781973947Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: b01385bb3fecbe35d0423a2d2d3d3c3d5b2d67a24dded2aefd45ca7f4b5d0ccc
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev18_edcc68a.tgz
+    version: 0.0.0-dev18+edcc68a
+  - apiVersion: v2
+    appVersion: cb05a18
+    created: "2022-11-25T13:11:46.781589546Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 9fbd27a567346ceb19a3db2bac60923e3d9fdbdd17beb11e135bd03723d4cd6f
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev17_cb05a18.tgz
+    version: 0.0.0-dev17+cb05a18
+  - apiVersion: v2
+    appVersion: 81d693f
+    created: "2022-11-25T13:11:46.781189744Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: bc2c7e53ac70c2cb1ebb5b8fe6370e9c83856edc038fff87695ec09d3d5db5f9
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev16_81d693f.tgz
+    version: 0.0.0-dev16+81d693f
+  - apiVersion: v2
+    appVersion: 0bffc20
+    created: "2022-11-25T13:11:46.780812142Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: eff129259750d05ca472de9167c14db6c962a91e748f9a09c268e7976ec9d3ed
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev15_0bffc20.tgz
+    version: 0.0.0-dev15+0bffc20
+  - apiVersion: v2
+    appVersion: 31d924f
+    created: "2022-11-25T13:11:46.78039144Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: 396fae6bc43e04145419a2775e49207e3c1481efb1dd3e25cce194913e6a46df
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev14_31d924f.tgz
+    version: 0.0.0-dev14+31d924f
+  - apiVersion: v2
+    appVersion: e0ca9d1
+    created: "2022-11-25T13:11:46.779899537Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: ca997507b9a94d6ab46aa627dc5e05b4a730427dff058104f5203d5032434489
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev13_e0ca9d1.tgz
+    version: 0.0.0-dev13+e0ca9d1
+  - apiVersion: v2
+    appVersion: 265f708
+    created: "2022-11-25T13:11:46.779377035Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: de6d26596256f7e6e267135fd3aa4556de086e7b4c21c9e890f382d0ca25a912
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev12_265f708.tgz
+    version: 0.0.0-dev12+265f708
+  - apiVersion: v2
+    appVersion: 9f00858
+    created: "2022-11-25T13:11:46.778882433Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: d20540a75181a6a6e68e78a7eb05b72126d4d08f6251286dd8f0df5698fecca0
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev11_9f00858.tgz
+    version: 0.0.0-dev11+9f00858
+  - apiVersion: v2
+    appVersion: a7b1114
+    created: "2022-11-25T13:11:46.77833743Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: c104309d8a277243c7684c587cc8014af8b4b5c870a090b4425a44dd8d02772e
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev10_a7b1114.tgz
+    version: 0.0.0-dev10+a7b1114
+  - apiVersion: v2
+    appVersion: 0519b15
+    created: "2022-11-25T13:11:46.777800527Z"
+    description: Provides support for authenticating access to services using Google
+      OAuth & OIDC.
+    digest: feb7670f50472b2b6641b8058fb378ea46be443507c0e02fa8bce2a3f9d3d36f
+    home: https://github.com/arikkfir/traefik-google-oidc-auth
+    maintainers:
+    - email: arik@kfirs.com
+      name: Arik Kfir
+      url: https://github.com/arikkfir
+    name: traefik-google-oidc-auth
+    sources:
+    - https://github.com/arikkfir/traefik-google-oidc-auth
+    type: application
+    urls:
+    - https://www.kfirs.com/charts/traefik-google-oidc-auth-0.0.0-dev1_0519b15.tgz
+    version: 0.0.0-dev1+0519b15
+generated: "2022-11-25T13:11:46.777213424Z"
