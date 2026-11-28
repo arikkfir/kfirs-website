@@ -100,27 +100,9 @@ spec:
         - name: config
           configMap:
             name: website-config
-        # A key can't hold a slash, so the pages under blog/ get their paths here.
         - name: pages
           configMap:
             name: website-pages
-            items:
-              - key: index.html
-                path: index.html
-              - key: about.html
-                path: about.html
-              - key: 404.html
-                path: 404.html
-              - key: style.css
-                path: style.css
-              - key: feed.xml
-                path: feed.xml
-              - key: robots.txt
-                path: robots.txt
-              - key: blog-index.html
-                path: blog/index.html
-              - key: blog-2019-02-01-launch.html
-                path: blog/2019/02/01/launch.html
         - name: assets
           configMap:
             name: website-assets

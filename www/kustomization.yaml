@@ -1,7 +1,7 @@
 # What Cobranch's delivery applies for every target (/cobranch.yaml, delivery.roots): the Caddy that serves site/, in the
 # environment's namespace; each target's route is a root of its own, under routes/. Each ConfigMap takes a hash of its
 # files in its name, so a change to the site or the Caddyfile rolls the Deployment out. A ConfigMap holds at most 1 MiB,
-# so the pages, the photos and the Helm charts are one each; a new file of site/ goes in its list here.
+# so the pages, the assets and the Helm charts are one each; a new file of site/ goes in its list here.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -19,30 +19,15 @@ configMapGenerator:
   - name: website-pages
     files:
       - site/index.html
-      - site/about.html
       - site/404.html
       - site/style.css
-      - site/feed.xml
       - site/robots.txt
-      - blog-index.html=site/blog/index.html
-      - blog-2019-02-01-launch.html=site/blog/2019/02/01/launch.html
     options:
       labels:
         app.kubernetes.io/name: website
   - name: website-assets
     files:
-      - site/assets/GitHub-Mark-120px-plus.png
-      - site/assets/In-2C-128px-TM.png
-      - site/assets/adi.jpg
-      - site/assets/arik.jpg
-      - site/assets/arik_and_adi.jpg
-      - site/assets/arik_and_adi_and_julie_yacht.jpg
-      - site/assets/arik_and_adi_and_julie_yacht2.jpg
-      - site/assets/arik_and_adi_bed.jpg
-      - site/assets/arik_and_adi_u2.jpg
-      - site/assets/arik_and_julie.jpg
-      - site/assets/julie.jpg
-      - site/assets/kf.png
+      - site/assets/logo.png
     options:
       labels:
         app.kubernetes.io/name: website
