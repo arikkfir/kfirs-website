@@ -13,6 +13,7 @@
 	}
 
 	# The bare domain has always sent people to www, permanently.
+	# (rollout probe)
 	@apex host kfirs.com
 	handle @apex {
 		redir https://www.kfirs.com{uri} permanent
