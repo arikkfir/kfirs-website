@@ -12,10 +12,11 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 | `www/site/assets/`       | The photos and icons the pages show                                                                             |
 | `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                         |
 | `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves the site on port 8080, and redirects `kfirs.com` to `www.kfirs.com` |
-| `www/kustomization.yaml` | What delivery applies: the Caddy, its ConfigMaps of the site's files, and the route                             |
-| `www/manifests/`         | The Deployment, Service, PodDisruptionBudget, NetworkPolicy and HTTPRoute                                       |
+| `www/kustomization.yaml` | What delivery applies to every target: the Caddy and its ConfigMaps of the site's files                         |
+| `www/manifests/`         | The Deployment, Service, PodDisruptionBudget and NetworkPolicy                                                  |
+| `routes/<target>/`       | Each target's HTTPRoute: production's for `www.kfirs.com` and `kfirs.com`, preview's for `<branch>.preview.kfirs.com` |
 | `scripts/check_site.py`  | Job `ci/site`'s check: every local link resolves, every file is in a ConfigMap                                  |
-| `cobranch.yaml`          | The job `main` requires, and where delivery applies `www/`                                                      |
+| `cobranch.yaml`          | The job `main` requires, the delivery targets, and the roots each applies                                       |
 
 ## Changing the site
 
