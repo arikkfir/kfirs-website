@@ -1,6 +1,7 @@
-# Target preview's route: preview.kfirs.com on the hub's public gateway, on a listener that admits the preview
-# namespace's routes only (https://docs.dev.kfirs.com/delivery/designs/kfirs-website.md). Search engines are told to
-# leave it out, so a preview never competes with www.kfirs.com.
+# Target preview's route: a branch's own host, <branch>.preview.kfirs.com, on the hub's Gateway for this website's
+# previews, which admits routes only from the namespaces Cobranch makes for them
+# (https://docs.dev.kfirs.com/delivery/designs/kfirs-website.md). Cobranch fills in the branch (/cobranch.yaml,
+# substitute). Search engines are told to leave it out, so a preview never competes with www.kfirs.com.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -11,11 +12,11 @@ spec:
   parentRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      name: public
+      name: kfirs-website-preview
       namespace: traefik
-      sectionName: preview-kfirs-com
+      sectionName: previews
   hostnames:
-    - preview.kfirs.com
+    - ${branch.slug}.preview.kfirs.com
   rules:
     - filters:
         - type: ResponseHeaderModifier

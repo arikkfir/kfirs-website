@@ -40,6 +40,17 @@ delivery:
       branches: [main]
       cluster: 01a21eee-4366-70dd-bff5-de8b1b5e9063
       namespace: kfirs-website
+    # Each issue's branch (kfirs-<n>-…) gets a preview of its own: a namespace the hub lets Cobranch make, labelled as the hub's
+    # policy requires, at the branch's own host. Its account's kubeconfig is organization secret
+    # hub-kubeconfig-preview.
+    preview:
+      branches: ["kfirs-*"]
+      cluster: 01a2218b-6aae-71dd-8309-80deff487f9c
+      namespace: kfirs-website-preview-${branch.slug}
+      namespaceLabels:
+        pod-security.kubernetes.io/enforce: restricted
+        kfirs.com/kfirs-website-preview: "true"
+      url: https://${branch.slug}.preview.kfirs.com
   # What every target applies: www's kustomization, the Caddy that serves www/site/; and each target's own route.
   roots:
     - path: www
@@ -47,3 +58,7 @@ delivery:
     - path: routes/production
       targets: [production]
       kustomize: {}
+    - path: routes/preview
+      targets: [preview]
+      kustomize: {}
+      substitute: true
