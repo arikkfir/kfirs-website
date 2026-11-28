@@ -18,10 +18,10 @@
 		redir https://www.kfirs.com{uri} permanent
 	}
 
-	# Static files, no scripts and nothing from other origins. Each directory of the site is a ConfigMap of its own,
+	# Static files and the site's own theme script, nothing inline and nothing from other origins. Each directory of the site is a ConfigMap of its own,
 	# mounted beside the others rather than inside them.
 	header {
-		Content-Security-Policy "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Content-Type-Options nosniff
 		Cache-Control "public, max-age=300"

@@ -21,6 +21,8 @@ configMapGenerator:
       - site/index.html
       - site/404.html
       - site/style.css
+      - site/theme.js
+      - site/he.html
       - site/robots.txt
     options:
       labels:
