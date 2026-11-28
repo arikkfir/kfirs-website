@@ -1,5 +1,6 @@
-# www.kfirs.com and kfirs.com on the hub's public gateway, each on its own listener, which admits this namespace's
-# routes only (https://docs.dev.kfirs.com/delivery/designs/kfirs-website.md). Caddy redirects kfirs.com to www.
+# Target production's route: www.kfirs.com and kfirs.com on the hub's public gateway, each on its own listener, which
+# admits this namespace's routes only (https://docs.dev.kfirs.com/delivery/designs/kfirs-website.md). Caddy redirects
+# kfirs.com to www.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:

@@ -1,0 +1,5 @@
+# Target production's root beside www: its route (/cobranch.yaml, delivery.roots).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - http-route.yaml
