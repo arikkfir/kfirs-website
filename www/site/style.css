@@ -115,8 +115,10 @@ nav .nav-cta { color: var(--hero-text); border: 1px solid rgb(255 255 255 / 22%)
 .hero-card {
   background: rgb(255 255 255 / 5%); border: 1px solid rgb(255 255 255 / 12%); border-radius: 18px; padding: 28px;
 }
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin: 0 0 24px; }
-.stats div { display: flex; flex-direction: column-reverse; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 20px; margin: 0 0 24px; }
+.stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.stats .stat-wide { grid-column: 1 / -1; flex-direction: row-reverse; align-items: baseline; gap: 12px; }
+.stats .stat-wide dt { font-size: .95rem; }
 .stats dd { margin: 0; font-size: 2.4rem; font-weight: 750; color: var(--hero-accent); letter-spacing: -.03em; line-height: 1.1; }
 .stats dt { font-size: .88rem; color: var(--hero-muted); }
 .roles { margin: 0; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 12%); font-size: .9rem; color: var(--hero-muted); }
