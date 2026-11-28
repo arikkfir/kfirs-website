@@ -6,8 +6,10 @@ metadata:
     app.kubernetes.io/name: website
 spec:
   # Two replicas and a PodDisruptionBudget keep the site up while a node drains. A rollout starts a new replica before
-  # it stops an old one.
+  # it stops an old one, and counts the new one only once it has been ready for a while: the gateway learns of a new
+  # pod a moment after the kubelet calls it ready.
   replicas: 2
+  minReadySeconds: 10
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -50,6 +52,12 @@ spec:
             - name: http
               containerPort: 8080
               protocol: TCP
+          # A pod that is told to stop keeps serving for a while: the gateway still sends it requests until it learns
+          # the pod is going, and a request to a pod that is already gone hangs until it times out.
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 15
           livenessProbe:
             httpGet:
               path: /healthz
