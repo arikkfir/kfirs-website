@@ -8,7 +8,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 
 | Path                     | What it holds                                                                                                   |
 |--------------------------|-----------------------------------------------------------------------------------------------------------------|
-| `www/site/`              | The pages, as static files: no build step, no scripts                                                           |
+| `www/site/`              | The pages, as static files: no build step, one script                                                           |
 | `www/site/assets/`       | The logo the pages show                                                                                         |
 | `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                         |
 | `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves the site on port 8080, and redirects `kfirs.com` to `www.kfirs.com` |
