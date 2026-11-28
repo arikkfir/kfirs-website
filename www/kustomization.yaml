@@ -27,7 +27,7 @@ configMapGenerator:
         app.kubernetes.io/name: website
   - name: website-assets
     files:
-      - site/assets/icon.svg
+      - site/assets/kf.png
     options:
       labels:
         app.kubernetes.io/name: website
