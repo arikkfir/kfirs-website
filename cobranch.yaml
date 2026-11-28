@@ -38,14 +38,14 @@ delivery:
   targets:
     production:
       branches: [main]
-      cluster: 01a21eee-4366-70dd-bff5-de8b1b5e9063
+      clusterSecretID: 01a21eee-4366-70dd-bff5-de8b1b5e9063
       namespace: kfirs-website
     # Each issue's branch (kfirs-<n>-…) gets a preview of its own: a namespace the hub lets Cobranch make, labelled as the hub's
     # policy requires, at the branch's own host. Its account's kubeconfig is organization secret
     # hub-kubeconfig-preview.
     preview:
       branches: ["kfirs-*"]
-      cluster: 01a2218b-6aae-71dd-8309-80deff487f9c
+      clusterSecretID: 01a2218b-6aae-71dd-8309-80deff487f9c
       namespace: kfirs-website-preview-${branch.slug}
       namespaceLabels:
         pod-security.kubernetes.io/enforce: restricted
