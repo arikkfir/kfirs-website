@@ -12,7 +12,7 @@
 		respond "ok" 200
 	}
 
-	# The bare domain has always sent people to www, permanently.
+	# The bare domain has always sent people to www, for good.
 	@apex host kfirs.com
 	handle @apex {
 		redir https://www.kfirs.com{uri} permanent
