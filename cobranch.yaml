@@ -33,19 +33,17 @@ jobs:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {memory: 128Mi}
 delivery:
-  # main goes to the hub's namespace kfirs-website, through the account that changes that namespace alone, whose
-  # kubeconfig is organization secret hub-kubeconfig. The hub routes www.kfirs.com and kfirs.com to it.
+  # main goes to the hub's namespace kfirs-website, as the account that changes that namespace alone,
+  # kfirs-website/cobranch-delivery, which cobranch.app lists for this target. The hub routes www.kfirs.com and kfirs.com to it.
   targets:
     production:
       branches: [main]
-      clusterSecretID: 01a21eee-4366-70dd-bff5-de8b1b5e9063
       namespace: kfirs-website
     # Each issue's branch (kfirs-<n>-…) gets a preview of its own: a namespace the hub lets Cobranch make, labelled as the hub's
-    # policy requires, at the branch's own host. Its account's kubeconfig is organization secret
-    # hub-kubeconfig-preview.
+    # policy requires, at the branch's own host. Its account, kfirs-website-preview/cobranch-delivery, is the one
+    # cobranch.app lists for this target.
     preview:
       branches: ["kfirs-*"]
-      clusterSecretID: 01a2218b-6aae-71dd-8309-80deff487f9c
       namespace: kfirs-website-preview-${branch.slug}
       namespaceLabels:
         pod-security.kubernetes.io/enforce: restricted
