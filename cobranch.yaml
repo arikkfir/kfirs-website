@@ -39,11 +39,11 @@ delivery:
     production:
       branches: [main]
       namespace: kfirs-website
-    # Each issue's branch (kfirs-<n>-…) gets a preview of its own: a namespace the hub lets Cobranch make, labelled as the hub's
+    # Every branch but main gets a preview of its own: a namespace the hub lets Cobranch make, labelled as the hub's
     # policy requires, at the branch's own host. Its account, kfirs-website-preview/cobranch-delivery, is the one
     # cobranch.app lists for this target.
     preview:
-      branches: ["kfirs-*"]
+      branches: ["**", "!main"]
       namespace: kfirs-website-preview-${branch.slug}
       namespaceLabels:
         pod-security.kubernetes.io/enforce: restricted
