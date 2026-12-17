@@ -31,4 +31,4 @@ docker run --rm -v "$PWD/www/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11.7-alp
 
 ## Delivery
 
-Every push to `main` that passes `ci/site` is delivered to target `production`: namespace `kfirs-website` of the hub's cluster, which Cobranch owns for that environment, and which the hub serves at `www.kfirs.com` and `kfirs.com`.
+Every push to `main` that passes `ci/site` is delivered to target `production`, into namespace `kfirs-website` in the hub's cluster. Cobranch owns that namespace for the environment, and the hub routes `www.kfirs.com` and `kfirs.com` to it.

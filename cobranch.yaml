@@ -33,8 +33,8 @@ jobs:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {memory: 128Mi}
 delivery:
-  # main goes to namespace kfirs-website of the hub's cluster, which Cobranch owns for this environment, as the account
-  # it makes there, kfirs-website/website, bound to admin there alone (ENG-445,
+  # main goes to namespace kfirs-website in the hub's cluster. Cobranch owns that namespace for this environment and
+  # delivers there as the account it makes there, kfirs-website/website, bound to admin there alone (ENG-445,
   # https://docs.dev.kfirs.com/delivery/designs/cobranch-jobs.md#environments-namespaces). The hub routes
   # www.kfirs.com and kfirs.com to it.
   targets:
