@@ -34,7 +34,9 @@ jobs:
             limits: {memory: 128Mi}
 delivery:
   # main goes to the hub's namespace kfirs-website, which Cobranch owns for this environment, as the account it makes
-  # there, kfirs-website/website, bound to admin there alone. The hub routes www.kfirs.com and kfirs.com to it.
+  # there, kfirs-website/website, bound to admin there alone
+  # (https://docs.dev.kfirs.com/delivery/designs/cobranch-jobs.md#environments-namespaces). The hub routes www.kfirs.com
+  # and kfirs.com to it.
   targets:
     production:
       branches: [main]
