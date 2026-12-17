@@ -41,6 +41,10 @@ delivery:
     production:
       branches: [main]
       namespace: kfirs-website
+      # The hub's public Gateway admits the routes of www.kfirs.com and kfirs.com only from namespaces with this label,
+      # which Cobranch writes when it makes the namespace.
+      namespaceLabels:
+        kfirs.com/public-ingress: "true"
     # Every branch but main gets a preview of its own: a namespace Cobranch makes and owns, labelled as the hub's
     # policy requires, at the branch's own host, where it delivers as the account it makes in that namespace alone,
     # kfirs-website-preview-<branch slug>/website.
