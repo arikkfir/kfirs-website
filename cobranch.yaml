@@ -33,16 +33,17 @@ jobs:
             requests: {cpu: 50m, memory: 64Mi}
             limits: {memory: 128Mi}
 delivery:
-  # main goes to the hub's namespace kfirs-website, which Cobranch owns for this environment, as the account it makes
-  # there, kfirs-website/website, bound to admin there alone
-  # (https://docs.dev.kfirs.com/delivery/designs/cobranch-jobs.md#environments-namespaces). The hub routes www.kfirs.com
-  # and kfirs.com to it.
+  # main goes to namespace kfirs-website of the hub's cluster, which Cobranch owns for this environment, as the account
+  # it makes there, kfirs-website/website, bound to admin there alone (ENG-445,
+  # https://docs.dev.kfirs.com/delivery/designs/cobranch-jobs.md#environments-namespaces). The hub routes
+  # www.kfirs.com and kfirs.com to it.
   targets:
     production:
       branches: [main]
       namespace: kfirs-website
     # Every branch but main gets a preview of its own: a namespace Cobranch makes and owns, labelled as the hub's
-    # policy requires, at the branch's own host, where it delivers as the account it makes there, website.
+    # policy requires, at the branch's own host, where it delivers as the account it makes in that namespace alone,
+    # kfirs-website-preview-<branch slug>/website.
     preview:
       branches: ["**", "!main"]
       namespace: kfirs-website-preview-${branch.slug}
