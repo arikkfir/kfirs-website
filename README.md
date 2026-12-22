@@ -12,11 +12,11 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 | `www/site/assets/`       | The logo the pages show                                                                                         |
 | `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                         |
 | `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves the site on port 8080, and redirects `kfirs.com` to `www.kfirs.com` |
-| `www/kustomization.yaml` | What delivery applies to every target: the Caddy and its ConfigMaps of the site's files                         |
+| `www/kustomization.yaml` | What delivery applies to every environment: the Caddy and its ConfigMaps of the site's files                    |
 | `www/manifests/`         | The Deployment, Service, PodDisruptionBudget and NetworkPolicy                                                  |
-| `routes/<target>/`       | Each target's HTTPRoute: production's for `www.kfirs.com` and `kfirs.com`, preview's for `<branch>.preview.kfirs.com` |
+| `routes/<environment>/`  | Each environment's HTTPRoute: production's for `www.kfirs.com` and `kfirs.com`, preview's for `<branch>.preview.kfirs.com` |
 | `scripts/check_site.py`  | Job `ci/site`'s check: every local link resolves, every file is in a ConfigMap                                  |
-| `cobranch.yaml`          | The job `main` requires, the delivery targets, and the roots each applies                                       |
+| `cobranch.yaml`          | The job `main` requires, the delivery environments, and the roots each applies                                  |
 
 ## Changing the site
 
@@ -31,4 +31,4 @@ docker run --rm -v "$PWD/www/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11.7-alp
 
 ## Delivery
 
-Every push to `main` that passes `ci/site` is delivered to target `production`, into namespace `kfirs-website` in the hub's cluster. Cobranch owns that namespace for the environment, and the hub routes `www.kfirs.com` and `kfirs.com` to it.
+Every push to `main` that passes `ci/site` is delivered to environment `production`, into namespace `kfirs-website` in the hub's cluster. Cobranch owns that namespace for the environment, and the hub routes `www.kfirs.com` and `kfirs.com` to it.
