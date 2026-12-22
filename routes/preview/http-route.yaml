@@ -1,4 +1,4 @@
-# Target preview's route: a branch's own host, <branch>.preview.kfirs.com, on the hub's Gateway for this website's
+# Environment preview's route: a branch's own host, <branch>.preview.kfirs.com, on the hub's Gateway for this website's
 # previews, which admits routes only from the namespaces Cobranch makes for them
 # (https://docs.dev.kfirs.com/delivery/designs/kfirs-website.md). Cobranch fills in the branch (/cobranch.yaml,
 # substitute). Search engines are told to leave it out, so a preview never competes with www.kfirs.com.
