@@ -3,6 +3,7 @@ branches:
   main:
     requires:
       annotations: [ci/site]
+      linkedIssue: true
 jobs:
   # ci/site checks what Caddy serves, in two containers side by side: that Caddy takes the Caddyfile, and that every
   # local link of every page names a file of the site, which a ConfigMap of www/kustomization.yaml holds.
