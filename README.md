@@ -22,7 +22,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 
 ## Changing the site
 
-Each site is one page, `index.html`, with its Hebrew version, `he.html`, and a `404.html` that repeats its header. `style.css` holds the styles of all three, light and dark; `arikkfir-dev.css` and `arikkfir-me.css` hold what their site changes. A branch's preview serves `www.kfirs.com` at its root, and the others at `/arikkfir-dev/` and `/arikkfir-me/`, so a page links to its own site's pages by relative links, and to styles and assets by absolute ones. The sites run one script, `theme.js`, and load nothing from other origins, which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a page under a directory also needs an `items` path in the Deployment's `pages` volume), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
+Each site is one page, `index.html`, with its Hebrew version, `he.html`, and a `404.html` that repeats its header. `style.css` holds the styles of all three, light and dark; `arikkfir-dev.css` and `arikkfir-me.css` hold what their site changes. A branch's preview serves `www.kfirs.com` at its root, and the others at `/arikkfir-dev/` and `/arikkfir-me/`, so a page links to its own site's pages by relative links, and to styles and assets by absolute ones. The sites run one script, `theme.js`, and load nothing from other origins, which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a new directory of pages needs a ConfigMap of its own, with a volume and a mount in the Deployment), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
 
 Check it locally:
 
