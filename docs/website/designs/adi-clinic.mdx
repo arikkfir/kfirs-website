@@ -41,5 +41,6 @@ flowchart LR
 
 1. The pages merge. They answer at `/adi-clinic/` on previews and on the live domains, whose canonical links name `adikfir.com`.
 2. `adikfir.com` is bought, and [the hub](https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx) gets its DNS zone, certificate and listeners, and those of `art-cbt.kfirs.com`.
-3. Production's HTTPRoute takes the new names. The Caddyfile already serves `adikfir.com`, and redirects its `www` and the old address to it.
-4. Once the old address redirects, the Wix subscription is cancelled.
+3. Production's HTTPRoute takes all these names. The Caddyfile already serves `adikfir.com`, and redirects its `www` and the old address to it.
+4. Once the owner approves the new site, the hub's DNS records of the old address move off Wix, and it redirects.
+5. The Wix subscription is cancelled.
