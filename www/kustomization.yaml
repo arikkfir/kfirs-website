@@ -1,7 +1,7 @@
 # What Cobranch's delivery applies for every environment (/cobranch.yaml, delivery.roots): the Caddy that serves site/, in the
 # environment's namespace; each environment's route is a root of its own, under routes/. Each ConfigMap takes a hash of its
 # files in its name, so a change to the site or the Caddyfile rolls the Deployment out. A ConfigMap holds at most 1 MiB,
-# so the pages, the assets and the Helm charts are one each; a new file of site/ goes in its list here.
+# so each site's pages, the assets and the Helm charts are one each; a new file of site/ goes in its list here.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
@@ -21,15 +21,35 @@ configMapGenerator:
       - site/index.html
       - site/404.html
       - site/style.css
+      - site/arikkfir-dev.css
+      - site/arikkfir-me.css
       - site/theme.js
       - site/he.html
       - site/robots.txt
     options:
       labels:
         app.kubernetes.io/name: website
+  - name: website-arikkfir-dev
+    files:
+      - site/arikkfir-dev/index.html
+      - site/arikkfir-dev/404.html
+      - site/arikkfir-dev/he.html
+    options:
+      labels:
+        app.kubernetes.io/name: website
+  - name: website-arikkfir-me
+    files:
+      - site/arikkfir-me/index.html
+      - site/arikkfir-me/404.html
+      - site/arikkfir-me/he.html
+    options:
+      labels:
+        app.kubernetes.io/name: website
   - name: website-assets
     files:
       - site/assets/logo.png
+      - site/assets/ak.svg
+      - site/assets/arik.jpg
     options:
       labels:
         app.kubernetes.io/name: website
