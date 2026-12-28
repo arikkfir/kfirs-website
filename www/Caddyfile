@@ -18,6 +18,12 @@
 		redir https://www.kfirs.com{uri} permanent
 	}
 
+	# The other domains serve the site themselves, at the bare domain: labels count from the right.
+	@www host www.arikkfir.me www.arikkfir.com www.arikkfir.dev
+	handle @www {
+		redir https://{labels.1}.{labels.0}{uri} permanent
+	}
+
 	# Static files and the site's own theme script, nothing inline and nothing from other origins. Each directory of the site is a ConfigMap of its own,
 	# mounted beside the others rather than inside them.
 	header {

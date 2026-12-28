@@ -37,13 +37,13 @@ delivery:
   # main goes to namespace kfirs-website in the hub's cluster. Cobranch owns that namespace for this environment and
   # delivers there as the account it makes there, kfirs-website/website, bound to admin there alone (ENG-445,
   # https://docs.dev.kfirs.com/delivery/designs/cobranch-jobs.md#environments-namespaces). The hub routes
-  # www.kfirs.com and kfirs.com to it.
+  # www.kfirs.com and kfirs.com, and arikkfir.me, arikkfir.com and arikkfir.dev with their www, to it.
   environments:
     production:
       branches: [main]
       kubernetes:
         namespace: kfirs-website
-        # The hub's public Gateway admits the routes of www.kfirs.com and kfirs.com only from namespaces with this
+        # The hub's public Gateway admits the routes of the website's domains only from namespaces with this
         # label, which Cobranch writes when it makes the namespace.
         namespaceLabels:
           kfirs.com/public-ingress: "true"
