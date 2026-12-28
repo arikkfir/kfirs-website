@@ -1,6 +1,6 @@
 # KFIRS website
 
-Four static sites, served by one Caddy, each in English and Hebrew ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; [arikkfir.me](https://arikkfir.me) is Arik's personal site; and `adikfir.com` presents Adi Kfir's clinic ([its design](docs/website/designs/adi-clinic.mdx)). [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
+Four static sites, served by one Caddy, each in English and Hebrew ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; [arikkfir.me](https://arikkfir.me) is Arik's personal site; and [adikfir.com](https://adikfir.com) presents Adi Kfir's clinic ([its design](docs/website/designs/adi-clinic.mdx)). [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
 
 This repository is hosted on Cobranch, and its changes go through Cobranch's branches, jobs and delivery.
 
