@@ -10,7 +10,7 @@ description: What each of the website's domains is for, and how one Caddy serves
 | `www.kfirs.com` | A business that wants to use AI, or needs software built                 | KFIRS, the AI and software house: services, how a project goes, its own products. It says "we" |
 | `arikkfir.dev`  | A company looking for a consultant, an engineering leader or an engineer | Arik Kfir, for hire: expertise, ways to engage, track record, patents. It says "I"             |
 | `arikkfir.me`   | Anyone curious about Arik                                                | A personal hello: a photo, the story, a few achievements, side projects. It sells nothing      |
-| `adikfir.com`   | Someone looking for a therapist, for themselves or their child           | Adi Kfir's clinic, in Hebrew first ([its own design](adi-clinic.mdx))                          |
+| `art-cbt.com`   | Someone looking for a therapist, for themselves or their child           | Adi Kfir's clinic, in Hebrew first ([its own design](adi-clinic.mdx))                          |
 | `arikkfir.com`  |                                                                          | Redirects to `arikkfir.dev`                                                                    |
 
 ## Design
@@ -24,7 +24,7 @@ flowchart LR
   C --> KC["kfirs-com"]
   C --> AD["arikkfir-dev"]
   C --> AM["arikkfir-me"]
-  AC(("adikfir.com")) --> C
+  AC(("art-cbt.com")) --> C
   C --> ACD["adi-clinic,<br/>with styles of its own"]
   KC & AD & AM -->|"every site's styles and script"| S["shared"]
   V(("a branch's preview")) -->|"/, /arikkfir-dev/<br/>and /arikkfir-me/"| C
@@ -45,4 +45,4 @@ flowchart LR
 
 ## Failure modes and rollout
 
-A domain that the Caddyfile doesn't name gets `www.kfirs.com`'s pages. The domains, certificates and listeners are [the hub's](https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx), and don't change. Reverting the merge brings the one shared page back.
+A domain that the Caddyfile doesn't name gets `www.kfirs.com`'s pages. The domains, certificates and listeners are [the hub's](https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx). Reverting the merge brings the one shared page back.

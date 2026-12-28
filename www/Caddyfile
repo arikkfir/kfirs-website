@@ -19,7 +19,7 @@
 	}
 
 	# The other domains live at the bare domain: labels count from the right.
-	@www host www.arikkfir.me www.arikkfir.dev www.adikfir.com
+	@www host www.arikkfir.me www.arikkfir.dev
 	handle @www {
 		redir https://{labels.1}.{labels.0}{uri} permanent
 	}
@@ -30,17 +30,23 @@
 		redir https://arikkfir.dev{uri}
 	}
 
-	# The clinic's address on Wix, until its site moved here.
-	@clinic host www.art-cbt.kfirs.com art-cbt.kfirs.com
+	# The clinic's address on Wix, until its site moved here. Its paths were Wix's.
+	@wix host art-cbt.kfirs.com www.art-cbt.kfirs.com
+	handle @wix {
+		redir https://art-cbt.com/ permanent
+	}
+
+	# The clinic's other domains. The Punycode is טיפול-רגשי.com.
+	@clinic host www.art-cbt.com adikfir.com www.adikfir.com xn----4hchlfds6dwbl.com www.xn----4hchlfds6dwbl.com
 	handle @clinic {
-		redir https://adikfir.com/ permanent
+		redir https://art-cbt.com{uri} permanent
 	}
 
 	# The directory of /srv that holds the domain's own pages.
 	map {host} {site_directory} {
 		arikkfir.dev arikkfir-dev
 		arikkfir.me arikkfir-me
-		adikfir.com adi-clinic
+		art-cbt.com adi-clinic
 		default kfirs-com
 	}
 

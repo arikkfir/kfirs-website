@@ -1,6 +1,6 @@
 # Environment production's route: www.kfirs.com and kfirs.com, and arikkfir.me, arikkfir.com, arikkfir.dev,
-# adikfir.com and art-cbt.kfirs.com with their www, on the hub's public gateway, each on its own listener, which admits
-# this namespace's routes only
+# adikfir.com, art-cbt.com, xn----4hchlfds6dwbl.com and art-cbt.kfirs.com with their www, on the hub's public gateway,
+# each on its own listener, which admits this namespace's routes only
 # (https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx). Caddy serves each domain its site, and
 # redirects the names that have none.
 apiVersion: gateway.networking.k8s.io/v1
@@ -65,6 +65,26 @@ spec:
       kind: Gateway
       name: public
       namespace: traefik
+      sectionName: art-cbt-com
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      namespace: traefik
+      sectionName: www-art-cbt-com
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      namespace: traefik
+      sectionName: xn----4hchlfds6dwbl-com
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      namespace: traefik
+      sectionName: www-xn----4hchlfds6dwbl-com
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      namespace: traefik
       sectionName: art-cbt-kfirs-com
     - group: gateway.networking.k8s.io
       kind: Gateway
@@ -82,6 +102,10 @@ spec:
     - www.arikkfir.dev
     - adikfir.com
     - www.adikfir.com
+    - art-cbt.com
+    - www.art-cbt.com
+    - xn----4hchlfds6dwbl.com
+    - www.xn----4hchlfds6dwbl.com
     - art-cbt.kfirs.com
     - www.art-cbt.kfirs.com
   rules:

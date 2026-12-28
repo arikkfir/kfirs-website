@@ -1,6 +1,6 @@
 # KFIRS website
 
-Four static sites, served by one Caddy, each in English and Hebrew ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; [arikkfir.me](https://arikkfir.me) is Arik's personal site; and [adikfir.com](https://adikfir.com) presents Adi Kfir's clinic ([its design](docs/website/designs/adi-clinic.mdx)). [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
+Four static sites, served by one Caddy, each in English and Hebrew ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; [arikkfir.me](https://arikkfir.me) is Arik's personal site; and [art-cbt.com](https://art-cbt.com) presents Adi Kfir's clinic ([its design](docs/website/designs/adi-clinic.mdx)). [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
 
 This repository is hosted on Cobranch, and its changes go through Cobranch's branches, jobs and delivery.
 
@@ -12,7 +12,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 | `www/site/kfirs-com/`    | The pages of `www.kfirs.com`                                                                                                                  |
 | `www/site/arikkfir-dev/` | The pages of `arikkfir.dev`                                                                                                                   |
 | `www/site/arikkfir-me/`  | The pages of `arikkfir.me`                                                                                                                    |
-| `www/site/adi-clinic/`   | The pages of `adikfir.com`, with a stylesheet, fonts, images and a script of their own                                                        |
+| `www/site/adi-clinic/`   | The pages of `art-cbt.com`, with a stylesheet, fonts, images and a script of their own                                                        |
 | `www/site/assets/`       | The logo, the icon and the photo the pages show                                                                                               |
 | `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                                                       |
 | `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves each domain its site on port 8080, and redirects the names that have none                         |
