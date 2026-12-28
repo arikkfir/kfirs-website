@@ -50,6 +50,27 @@ configMapGenerator:
     options:
       labels:
         app.kubernetes.io/name: website
+  - name: website-adi-clinic
+    files:
+      - site/adi-clinic/404.html
+      - site/adi-clinic/adi.jpg
+      - site/adi-clinic/assistant-hebrew.woff2
+      - site/adi-clinic/assistant-latin.woff2
+      - site/adi-clinic/clinic.css
+      - site/adi-clinic/contact.js
+      - site/adi-clinic/en.html
+      - site/adi-clinic/fonts-license.txt
+      - site/adi-clinic/frank-ruhl-libre-hebrew.woff2
+      - site/adi-clinic/frank-ruhl-libre-latin.woff2
+      - site/adi-clinic/icon.svg
+      - site/adi-clinic/index.html
+      - site/adi-clinic/logo.webp
+      - site/adi-clinic/wash-band.avif
+      - site/adi-clinic/wash-hero.avif
+      - site/adi-clinic/wash-small.avif
+    options:
+      labels:
+        app.kubernetes.io/name: website
   - name: website-assets
     files:
       - site/assets/logo.png
