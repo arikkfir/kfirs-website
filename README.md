@@ -8,7 +8,8 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 
 | Path                     | What it holds                                                                                                                                 |
 |--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `www/site/`              | The pages of `www.kfirs.com`, as static files with no build step, and the styles and one script of all three sites                            |
+| `www/site/`              | A directory for each site, of static files with no build step, beside the styles and the one script they share                                |
+| `www/site/kfirs-com/`    | The pages of `www.kfirs.com`                                                                                                                  |
 | `www/site/arikkfir-dev/` | The pages of `arikkfir.dev`                                                                                                                   |
 | `www/site/arikkfir-me/`  | The pages of `arikkfir.me`                                                                                                                    |
 | `www/site/assets/`       | The logo, the icon and the photo the pages show                                                                                               |
