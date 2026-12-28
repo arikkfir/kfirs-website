@@ -1,26 +1,28 @@
 # KFIRS website
 
-[www.kfirs.com](https://www.kfirs.com): Arik Kfir and KFIRS, the software house, for prospective clients. One static page, served by Caddy. [arikkfir.me](https://arikkfir.me), [arikkfir.com](https://arikkfir.com) and [arikkfir.dev](https://arikkfir.dev) serve it too, under their own names. The site moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
+Three static sites, served by one Caddy, each in English and Hebrew ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; and [arikkfir.me](https://arikkfir.me) is Arik's personal site. [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
 
 This repository is hosted on Cobranch, and its changes go through Cobranch's branches, jobs and delivery.
 
 ## Layout
 
-| Path                     | What it holds                                                                                                                                                          |
-|--------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `www/site/`              | The pages, as static files: no build step, one script                                                                                                                  |
-| `www/site/assets/`       | The logo the pages show                                                                                                                                                |
-| `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                                                                                |
-| `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves the site on port 8080, and redirects `kfirs.com` to `www.kfirs.com`, and the `www` of the other domains to the bare domain |
-| `www/kustomization.yaml` | What delivery applies to every environment: the Caddy and its ConfigMaps of the site's files                                                                           |
-| `www/manifests/`         | The Deployment, Service, PodDisruptionBudget and NetworkPolicy                                                                                                         |
-| `routes/<environment>/`  | Each environment's HTTPRoute: production's for `www.kfirs.com`, `kfirs.com` and the other domains, preview's for `<branch>.preview.kfirs.com`                          |
-| `scripts/check_site.py`  | Job `ci/site`'s check: every local link resolves, every file is in a ConfigMap                                                                                         |
-| `cobranch.yaml`          | The job `main` requires, the delivery environments, and the roots each applies                                                                                         |
+| Path                     | What it holds                                                                                                                                 |
+|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| `www/site/`              | The pages of `www.kfirs.com`, as static files with no build step, and the styles and one script of all three sites                            |
+| `www/site/arikkfir-dev/` | The pages of `arikkfir.dev`                                                                                                                   |
+| `www/site/arikkfir-me/`  | The pages of `arikkfir.me`                                                                                                                    |
+| `www/site/assets/`       | The logo, the icon and the photo the pages show                                                                                               |
+| `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                                                       |
+| `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves each domain its site on port 8080, and redirects the names that have none                         |
+| `www/kustomization.yaml` | What delivery applies to every environment: the Caddy and its ConfigMaps of the sites' files                                                  |
+| `www/manifests/`         | The Deployment, Service, PodDisruptionBudget and NetworkPolicy                                                                                |
+| `routes/<environment>/`  | Each environment's HTTPRoute: production's for `www.kfirs.com`, `kfirs.com` and the other domains, preview's for `<branch>.preview.kfirs.com` |
+| `scripts/check_site.py`  | Job `ci/site`'s check: every local link resolves, every file is in a ConfigMap                                                                |
+| `cobranch.yaml`          | The job `main` requires, the delivery environments, and the roots each applies                                                                |
 
 ## Changing the site
 
-Edit the pages under `www/site/`: `index.html` is the whole site, `404.html` repeats its header, and `style.css` holds every style, light and dark. The site runs no scripts and loads nothing from other origins, which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a page under a directory also needs an `items` path in the Deployment's `pages` volume), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
+Each site is one page, `index.html`, with its Hebrew version, `he.html`, and a `404.html` that repeats its header. `style.css` holds the styles of all three, light and dark; `arikkfir-dev.css` and `arikkfir-me.css` hold what their site changes. A branch's preview serves `www.kfirs.com` at its root, and the others at `/arikkfir-dev/` and `/arikkfir-me/`, so a page links to its own site's pages by relative links, and to styles and assets by absolute ones. The sites run one script, `theme.js`, and load nothing from other origins, which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a page under a directory also needs an `items` path in the Deployment's `pages` volume), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
 
 Check it locally:
 

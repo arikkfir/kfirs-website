@@ -1,4 +1,4 @@
-/* KFIRS: one stylesheet, no fonts or images from other origins (the Caddyfile's policy allows none). Sides are named
+/* Every site's stylesheet, to which arikkfir.dev and arikkfir.me add one of their own: no fonts or images from other origins (the Caddyfile's policy allows none). Sides are named
    by start and end, so the Hebrew page mirrors without rules of its own. */
 
 :root {
@@ -67,6 +67,7 @@ a { color: var(--accent); }
 .brand-mark {
   display: block; width: 32px; height: 32px;
 }
+.brand-name { letter-spacing: -.01em; font-size: 1.1rem; }
 nav { display: flex; align-items: center; gap: 4px; }
 nav a { color: var(--hero-muted); text-decoration: none; font-size: .95rem; padding: 8px 12px; border-radius: 8px; }
 nav a:hover { color: var(--hero-text); background: rgb(255 255 255 / 6%); }
@@ -82,7 +83,7 @@ nav .nav-cta { color: var(--hero-text); border: 1px solid rgb(255 255 255 / 22%)
 /* Hero */
 .hero {
   background:
-    radial-gradient(60rem 30rem at 85% -10%, rgb(94 234 212 / 16%), transparent 60%),
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--hero-accent) 16%, transparent), transparent 60%),
     linear-gradient(160deg, var(--hero-from), var(--hero-to));
   color: var(--hero-text);
   padding: clamp(56px, 9vw, 112px) 0 clamp(56px, 8vw, 96px);
@@ -92,7 +93,7 @@ nav .nav-cta { color: var(--hero-text); border: 1px solid rgb(255 255 255 / 22%)
   display: inline-flex; align-items: center; gap: 10px; font-size: .9rem; color: var(--hero-text);
   background: rgb(255 255 255 / 7%); border: 1px solid rgb(255 255 255 / 12%); padding: 6px 14px; border-radius: 999px; margin-bottom: 24px;
 }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hero-accent); box-shadow: 0 0 0 4px rgb(94 234 212 / 20%); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hero-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--hero-accent) 20%, transparent); }
 .hero h1 { max-width: 16ch; }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
 .hero .lede { color: var(--hero-muted); }
@@ -120,6 +121,10 @@ nav .nav-cta { color: var(--hero-text); border: 1px solid rgb(255 255 255 / 22%)
 .stats dt { font-size: .88rem; color: var(--hero-muted); }
 .roles { margin: 0; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 12%); font-size: .9rem; color: var(--hero-muted); }
 
+.reasons-title { font-size: 1.05rem; font-weight: 650; letter-spacing: 0; color: var(--hero-muted); margin-bottom: 18px; }
+.reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.reasons li { padding: 14px 16px; border-radius: 12px; background: rgb(255 255 255 / 6%); border-inline-start: 3px solid var(--hero-accent); line-height: 1.45; }
+
 /* Sections */
 .section { padding: clamp(64px, 9vw, 112px) 0; }
 .section-alt { background: var(--surface-alt); }
@@ -132,12 +137,15 @@ nav .nav-cta { color: var(--hero-text); border: 1px solid rgb(255 255 255 / 22%)
   box-shadow: var(--shadow);
 }
 .card p { color: var(--muted); margin: 0; }
+.cards-two { grid-template-columns: repeat(2, 1fr); }
+.card .card-link { margin-top: 14px; font-weight: 600; }
 .card-accent { border-color: var(--accent); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%); }
 .chips { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .card p + .chips { margin-top: 14px; }
 .chips li { font-size: .92rem; padding: 6px 12px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); }
 
 .engagements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.engagements-four { grid-template-columns: repeat(4, 1fr); }
 .engagements article { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
 .engagements p { color: var(--muted); margin: 0; }
 .num { display: block; font: 600 .85rem/1 var(--mono); color: var(--accent); margin-bottom: 18px; }

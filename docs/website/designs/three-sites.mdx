@@ -1,0 +1,43 @@
+---
+title: Three sites
+description: What each of the website's domains is for, and how one Caddy serves them all.
+---
+
+`www.kfirs.com`, `arikkfir.dev` and `arikkfir.me` are three sites for three readers (owner, 2026-12-28, [KFIRS-823](https://cobranch.app/kfirs/issues/KFIRS-823)). They live in this repository and are served by one Caddy, which picks a site by the domain asked for. Until then every domain served one page, which sold KFIRS and Arik Kfir at once.
+
+| Domain          | Its reader                                                               | What it says                                                                                   |
+|-----------------|--------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
+| `www.kfirs.com` | A business that wants to use AI, or needs software built                 | KFIRS, the AI and software house: services, how a project goes, its own products. It says "we" |
+| `arikkfir.dev`  | A company looking for a consultant, an engineering leader or an engineer | Arik Kfir, for hire: expertise, ways to engage, track record, patents. It says "I"             |
+| `arikkfir.me`   | Anyone curious about Arik                                                | A personal hello: a photo, the story, a few achievements, side projects. It sells nothing      |
+| `arikkfir.com`  |                                                                          | Redirects to `arikkfir.dev`                                                                    |
+
+## Design
+
+```mermaid
+flowchart LR
+  K(("www.kfirs.com")) --> C
+  D(("arikkfir.dev")) --> C
+  M(("arikkfir.me")) --> C
+  C{"Caddy:<br/>a directory per domain"}
+  C --> P["pages<br/>www.kfirs.com's pages,<br/>and every site's styles"]
+  C --> AD["arikkfir-dev"]
+  C --> AM["arikkfir-me"]
+  V(("a branch's preview")) -->|"/, /arikkfir-dev/<br/>and /arikkfir-me/"| C
+```
+
+- **Pages.** Each site has an English page, a Hebrew one at `/he`, and a 404 page. Each page names its own domain as canonical, and its footer links to the other two sites.
+- **Look.** The sites share `style.css`. `arikkfir.dev` changes its colours. `arikkfir.me` is warm and light, so that it doesn't read as another sales page.
+- **Previews.** A branch has one host, so its preview serves the other two sites under a directory each. The same paths answer on the live domains too, where the canonical links keep search engines off them.
+
+## Decisions
+
+| Decision                                                    | Why                                                                                    | Rejected                                                             |
+|-------------------------------------------------------------|----------------------------------------------------------------------------------------|----------------------------------------------------------------------|
+| One repository and one Deployment                           | The sites share styles, checks and delivery, and are small                             | A repository each: three of everything, and more changes to the hub  |
+| `arikkfir.com` redirects to `arikkfir.dev`, not permanently | It has no reader of its own, and browsers remember a permanent redirect if it gets one | Serving the same pages at both, which search engines count as copies |
+| Static pages that repeat their header and footer            | No build step, as before                                                               | A site generator, for nine short pages                               |
+
+## Failure modes and rollout
+
+A domain that the Caddyfile doesn't name gets `www.kfirs.com`'s pages. The domains, certificates and listeners are [the hub's](https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx), and don't change. Reverting the merge brings the one shared page back.

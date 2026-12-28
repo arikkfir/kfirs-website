@@ -1,0 +1,10 @@
+/* arikkfir.dev, on top of style.css: the same page in its own colour. */
+
+:root {
+  --accent: light-dark(#4338ca, #a5b4fc);
+  --accent-soft: light-dark(#e0e7ff, #232650);
+  --accent-ink: light-dark(#ffffff, #11132e);
+  --hero-from: light-dark(#12122b, #08081a);
+  --hero-to: light-dark(#2a2a63, #1a1a42);
+  --hero-accent: #a5b4fc;
+}

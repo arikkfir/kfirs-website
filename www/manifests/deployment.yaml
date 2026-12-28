@@ -89,9 +89,15 @@ spec:
               mountPath: /etc/caddy
               readOnly: true
             # Side by side, never one inside another: a ConfigMap's volume is read-only, so the kubelet can't make a
-            # mount point in it. The Caddyfile maps /assets and /charts to theirs.
+            # mount point in it. The Caddyfile maps the domains, /assets and /charts to theirs.
             - name: pages
               mountPath: /srv/pages
+              readOnly: true
+            - name: arikkfir-dev
+              mountPath: /srv/arikkfir-dev
+              readOnly: true
+            - name: arikkfir-me
+              mountPath: /srv/arikkfir-me
               readOnly: true
             - name: assets
               mountPath: /srv/assets
@@ -111,6 +117,12 @@ spec:
         - name: pages
           configMap:
             name: website-pages
+        - name: arikkfir-dev
+          configMap:
+            name: website-arikkfir-dev
+        - name: arikkfir-me
+          configMap:
+            name: website-arikkfir-me
         - name: assets
           configMap:
             name: website-assets

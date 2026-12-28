@@ -1,0 +1,43 @@
+/* arikkfir.me, on top of style.css: warm and light, with a photo. Its hero and header follow the theme, where the
+   other sites' are always dark. */
+
+:root {
+  --bg: light-dark(#fffaf3, #17120e);
+  --surface: light-dark(#ffffff, #211a14);
+  --surface-alt: light-dark(#fbefdf, #1d1611);
+  --text: light-dark(#2b211a, #f3e9de);
+  --muted: light-dark(#665548, #bfae9d);
+  --border: light-dark(#ecdcc7, #3a2e24);
+  --accent: light-dark(#b4430f, #fdba74);
+  --accent-soft: light-dark(#ffe8d3, #43281a);
+  --accent-ink: light-dark(#ffffff, #2b1507);
+  --hero-from: light-dark(#fff3e2, #1f1712);
+  --hero-to: light-dark(#ffe1c2, #3a2317);
+  --hero-text: var(--text);
+  --hero-muted: var(--muted);
+  --hero-accent: var(--accent);
+  --rounded: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+h1, h2, h3, .brand { font-family: var(--rounded); }
+
+.site-header { border-bottom-color: var(--border); }
+nav a:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+nav .nav-cta, .theme { border-color: color-mix(in srgb, var(--text) 25%, transparent); }
+.theme label:has(input:checked) { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+:is(.hero, .contact-box) .btn-primary { background: var(--accent); color: var(--accent-ink); }
+:is(.hero, .contact-box) .btn-ghost { border-color: color-mix(in srgb, var(--text) 30%, transparent); }
+
+.hero h1 { font-size: clamp(2.8rem, 7vw, 4.8rem); }
+.portrait {
+  justify-self: center; width: min(100%, 340px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%;
+  border-radius: 28px; border: 8px solid var(--surface); box-shadow: var(--shadow); rotate: 2deg;
+}
+
+.tinkering { list-style: none; margin: 0; padding: 0; max-width: 760px; }
+.tinkering li { padding: 20px 0; border-top: 1px solid var(--border); }
+.tinkering li:last-child { border-bottom: 1px solid var(--border); }
+.tinkering h3 { margin-bottom: 4px; }
+.tinkering p { margin: 0; color: var(--muted); }
+
+.contact-box .work-link { margin: 20px 0 0; }

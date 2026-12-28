@@ -18,10 +18,23 @@
 		redir https://www.kfirs.com{uri} permanent
 	}
 
-	# The other domains serve the site themselves, at the bare domain: labels count from the right.
-	@www host www.arikkfir.me www.arikkfir.com www.arikkfir.dev
+	# The other domains live at the bare domain: labels count from the right.
+	@www host www.arikkfir.me www.arikkfir.dev
 	handle @www {
 		redir https://{labels.1}.{labels.0}{uri} permanent
+	}
+
+	# arikkfir.com has no site of its own. Not a permanent redirect, which browsers would remember if it ever gets one.
+	@com host arikkfir.com www.arikkfir.com
+	handle @com {
+		redir https://arikkfir.dev{uri}
+	}
+
+	# The directory of /srv that holds the domain's own pages.
+	map {host} {site_directory} {
+		arikkfir.dev arikkfir-dev
+		arikkfir.me arikkfir-me
+		default pages
 	}
 
 	# Static files and the site's own theme script, nothing inline and nothing from other origins. Each directory of the site is a ConfigMap of its own,
@@ -50,15 +63,17 @@
 		file_server
 	}
 
-	# A page answers with or without its .html, as it did on GitHub Pages: /about and /about.html.
+	# A page answers with or without its .html, as it did on GitHub Pages: /about and /about.html. The styles are in
+	# pages, for every site. The last path is a preview's, whose one host serves the other sites at /arikkfir-dev/ and
+	# /arikkfir-me/.
 	handle {
-		root * /srv/pages
-		try_files {path} {path}.html
+		root * /srv
+		try_files /{site_directory}{path} /{site_directory}{path}/index.html /{site_directory}{path}.html /pages{path} {path}.html
 		file_server
 	}
 
 	handle_errors 404 {
-		root * /srv/pages
+		root * /srv/{site_directory}
 		rewrite * /404.html
 		file_server
 	}

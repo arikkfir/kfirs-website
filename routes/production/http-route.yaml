@@ -1,7 +1,7 @@
 # Environment production's route: www.kfirs.com and kfirs.com, and arikkfir.me, arikkfir.com and arikkfir.dev with their
 # www, on the hub's public gateway, each on its own listener, which admits this namespace's routes only
-# (https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx). Caddy redirects kfirs.com to www, and the
-# other domains' www to the bare domain.
+# (https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx). Caddy serves each domain its site, and
+# redirects the names that have none.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
