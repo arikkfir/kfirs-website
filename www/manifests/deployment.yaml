@@ -102,6 +102,9 @@ spec:
             - name: arikkfir-me
               mountPath: /srv/arikkfir-me
               readOnly: true
+            - name: adi-clinic
+              mountPath: /srv/adi-clinic
+              readOnly: true
             - name: assets
               mountPath: /srv/assets
               readOnly: true
@@ -129,6 +132,9 @@ spec:
         - name: arikkfir-me
           configMap:
             name: website-arikkfir-me
+        - name: adi-clinic
+          configMap:
+            name: website-adi-clinic
         - name: assets
           configMap:
             name: website-assets

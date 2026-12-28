@@ -1,6 +1,6 @@
 # KFIRS website
 
-Three static sites, served by one Caddy, each in English and Hebrew ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; and [arikkfir.me](https://arikkfir.me) is Arik's personal site. [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
+Four static sites, served by one Caddy, each in English and Hebrew ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; [arikkfir.me](https://arikkfir.me) is Arik's personal site; and `adikfir.com` presents Adi Kfir's clinic ([its design](docs/website/designs/adi-clinic.mdx)). [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
 
 This repository is hosted on Cobranch, and its changes go through Cobranch's branches, jobs and delivery.
 
@@ -12,6 +12,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 | `www/site/kfirs-com/`    | The pages of `www.kfirs.com`                                                                                                                  |
 | `www/site/arikkfir-dev/` | The pages of `arikkfir.dev`                                                                                                                   |
 | `www/site/arikkfir-me/`  | The pages of `arikkfir.me`                                                                                                                    |
+| `www/site/adi-clinic/`   | The pages of `adikfir.com`, with a stylesheet, fonts, images and a script of their own                                                        |
 | `www/site/assets/`       | The logo, the icon and the photo the pages show                                                                                               |
 | `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                                                       |
 | `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves each domain its site on port 8080, and redirects the names that have none                         |
@@ -23,7 +24,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 
 ## Changing the site
 
-Each site is one page, `index.html`, with its Hebrew version, `he.html`, and a `404.html` that repeats its header. `style.css` holds the styles of all three, light and dark; `arikkfir-dev.css` and `arikkfir-me.css` hold what their site changes. A branch's preview serves `www.kfirs.com` at its root, and the others at `/arikkfir-dev/` and `/arikkfir-me/`, so a page links to its own site's pages by relative links, and to styles and assets by absolute ones. The sites run one script, `theme.js`, and load nothing from other origins, which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a new directory of pages needs a ConfigMap of its own, with a volume and a mount in the Deployment), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
+Each site is one page, `index.html`, with its Hebrew version, `he.html`, and a `404.html` that repeats its header. The clinic's is the other way round: `index.html` is in Hebrew, and `en.html` in English. `style.css` holds the styles of all but the clinic's, light and dark; `arikkfir-dev.css` and `arikkfir-me.css` hold what their site changes. A branch's preview serves `www.kfirs.com` at its root, and the others at `/arikkfir-dev/`, `/arikkfir-me/` and `/adi-clinic/`, so a page links to its own site's pages by relative links, and to styles and assets by absolute ones. The sites share one script, `theme.js`, and load nothing from other origins, which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a new directory of pages needs a ConfigMap of its own, with a volume and a mount in the Deployment), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
 
 Check it locally:
 

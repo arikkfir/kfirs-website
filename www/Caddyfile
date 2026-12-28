@@ -19,7 +19,7 @@
 	}
 
 	# The other domains live at the bare domain: labels count from the right.
-	@www host www.arikkfir.me www.arikkfir.dev
+	@www host www.arikkfir.me www.arikkfir.dev www.adikfir.com
 	handle @www {
 		redir https://{labels.1}.{labels.0}{uri} permanent
 	}
@@ -30,17 +30,24 @@
 		redir https://arikkfir.dev{uri}
 	}
 
+	# The clinic's address on Wix, until its site moved here.
+	@clinic host www.art-cbt.kfirs.com art-cbt.kfirs.com
+	handle @clinic {
+		redir https://adikfir.com/ permanent
+	}
+
 	# The directory of /srv that holds the domain's own pages.
 	map {host} {site_directory} {
 		arikkfir.dev arikkfir-dev
 		arikkfir.me arikkfir-me
+		adikfir.com adi-clinic
 		default kfirs-com
 	}
 
 	# Static files and the site's own theme script, nothing inline and nothing from other origins. Each directory of the site is a ConfigMap of its own,
 	# mounted beside the others rather than inside them.
 	header {
-		Content-Security-Policy "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+		Content-Security-Policy "default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Content-Type-Options nosniff
 		Cache-Control "public, max-age=300"
@@ -64,8 +71,8 @@
 	}
 
 	# A page answers with or without its .html, as it did on GitHub Pages: /about and /about.html. The styles are in
-	# shared, for every site. The last path is a preview's, whose one host serves the other sites at /arikkfir-dev/ and
-	# /arikkfir-me/.
+	# shared, for every site. The last path is a preview's, whose one host serves the other sites at /arikkfir-dev/,
+	# /arikkfir-me/ and /adi-clinic/.
 	handle {
 		root * /srv
 		try_files /{site_directory}{path} /{site_directory}{path}/index.html /{site_directory}{path}.html /shared{path} {path}.html
