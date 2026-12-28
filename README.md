@@ -8,7 +8,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 
 | Path                     | What it holds                                                                                                                                 |
 |--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `www/site/`              | A directory for each site, of static files with no build step, beside the styles and the one script they share                                |
+| `www/site/`              | A directory for each site, of static files with no build step, beside the styles and the scripts they share                                   |
 | `www/site/kfirs-com/`    | The pages of `www.kfirs.com`                                                                                                                  |
 | `www/site/arikkfir-dev/` | The pages of `arikkfir.dev`                                                                                                                   |
 | `www/site/arikkfir-me/`  | The pages of `arikkfir.me`                                                                                                                    |
@@ -24,7 +24,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 
 ## Changing the site
 
-Each site is one page, `index.html`, with its Hebrew version, `he.html`, and a `404.html` that repeats its header. The clinic's is the other way round: `index.html` is in Hebrew, and `en.html` in English. `style.css` holds the styles of all but the clinic's, light and dark; `arikkfir-dev.css` and `arikkfir-me.css` hold what their site changes. A branch's preview serves `www.kfirs.com` at its root, and the others at `/arikkfir-dev/`, `/arikkfir-me/` and `/adi-clinic/`, so a page links to its own site's pages by relative links, and to styles and assets by absolute ones. The sites share one script, `theme.js`, and load nothing from other origins, which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a new directory of pages needs a ConfigMap of its own, with a volume and a mount in the Deployment), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
+Each site is one page, `index.html`, with its Hebrew version, `he.html`, and a `404.html` that repeats its header. The clinic's is the other way round: `index.html` is in Hebrew, and `en.html` in English. `style.css` holds the styles of all but the clinic's, light and dark; `arikkfir-dev.css` and `arikkfir-me.css` hold what their site changes. A branch's preview serves `www.kfirs.com` at its root, and the others at `/arikkfir-dev/`, `/arikkfir-me/` and `/adi-clinic/`, so a page links to its own site's pages by relative links, and to styles and assets by absolute ones. The sites share two scripts, `theme.js` and `analytics.js`, and load nothing from other origins but Google Analytics, once a visitor agrees ([design](docs/website/designs/visit-counting.mdx)), which the Caddyfile's Content-Security-Policy enforces. A new file goes into the matching ConfigMap's list in `www/kustomization.yaml` (a new directory of pages needs a ConfigMap of its own, with a volume and a mount in the Deployment), or `ci/site` fails. Each ConfigMap holds at most 1 MiB.
 
 Check it locally:
 
