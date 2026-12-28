@@ -96,12 +96,17 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .approach h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 400; }
 .approach p { max-width: 32em; }
 .kind { color: var(--teal); font-weight: 600; margin: 4px 0 20px; }
+.planes { max-width: 32em; margin: 0 0 1em; padding-inline-start: 1.2em; list-style: disc; }
+.planes li { margin-bottom: .4em; }
+.planes li::marker { color: var(--gold); }
 .loop, .paint { width: min(440px, 100%); margin-inline: auto; }
 .loop { direction: ltr; overflow: visible; }
 .loop-rings { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-linecap: round; }
 .loop-bird { color: var(--teal); }
 .loop-words text { font: 400 27px var(--display); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 16px; stroke-linejoin: round; }
-.both { font: 400 1.5rem/1.4 var(--display); margin: clamp(40px, 6vw, 72px) 0 0; }
+.both { max-width: 44em; margin: clamp(48px, 7vw, 88px) auto 0; padding: clamp(28px, 4vw, 48px); background: var(--pool); border-radius: 28px; }
+.both h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 400; margin-bottom: 14px; }
+.both p:last-child { margin-bottom: 0; }
 
 /* What people bring */
 .words { display: flex; flex-wrap: wrap; gap: .1em .75em; margin: 28px 0 32px; font: 300 clamp(1.8rem, 4.4vw, 3.4rem)/1.35 var(--display); }
