@@ -3,7 +3,7 @@ title: Adi Kfir's clinic
 description: What the clinic's site is for, how it looks, and how a visitor's message reaches Adi without a server.
 ---
 
-`adikfir.com` presents Adi Kfir's clinic: emotional therapy, CBT and art therapy, for children and adults, in Kfar Saba. It replaces a Wix page at `www.art-cbt.kfirs.com`, so that Wix can go (owner, 2026-12-28, [KFIRS-827](https://cobranch.app/kfirs/issues/KFIRS-827)). It should feel calm, and make it easy to get in touch. It is one of [the website's sites](three-sites.mdx), served by the same Caddy.
+`art-cbt.com` presents Adi Kfir's clinic: emotional therapy, CBT and art therapy, for children and adults, in Kfar Saba. It replaces a Wix page at `www.art-cbt.kfirs.com`, so that Wix can go (owner, 2026-12-28, [KFIRS-827](https://cobranch.app/kfirs/issues/KFIRS-827)). It should feel calm, and make it easy to get in touch. It is one of [the website's sites](three-sites.mdx), served by the same Caddy.
 
 ## Design
 
@@ -30,7 +30,8 @@ flowchart LR
 | A stylesheet of its own                          | The other sites look like software. A clinic shouldn't                                                    | Overriding most of `style.css`                                                   |
 | Fonts served by the site                         | Few systems have a good Hebrew serif, and no request leaves for another origin                            | System fonts; Google Fonts, which would learn who visits                         |
 | Watercolours made for the site                   | They belong to it                                                                                         | The old page's stock pictures, which came with Wix                               |
-| `adikfir.com`                                    | Short, and it outlives a change in what Adi practises                                                     | Staying at `art-cbt.kfirs.com`                                                   |
+| `art-cbt.com` is the main address, the one the pages' canonical links name (owner, 2026-12-28, [KFIRS-828](https://cobranch.app/kfirs/issues/KFIRS-828)) | It says what the therapy is, and carries on the name of the old address, `art-cbt.kfirs.com` | `adikfir.com`, the main address on the site's first day |
+| The clinic's other domains redirect to it, permanently: `adikfir.com`, `xn----4hchlfds6dwbl.com` (`טיפול-רגשי.com`, "emotional therapy"), the old address, and the `www` of each (owner, 2026-12-28, [KFIRS-828](https://cobranch.app/kfirs/issues/KFIRS-828)) | Search engines count every link towards one address | Serving the site at each, which keeps the visitor's address but leaves search engines to choose among copies |
 
 ## Security and failure modes
 
@@ -39,8 +40,9 @@ flowchart LR
 
 ## Rollout
 
-1. The pages merge. They answer at `/adi-clinic/` on previews and on the live domains, whose canonical links name `adikfir.com`.
-2. `adikfir.com` is bought, and [the hub](https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx) gets its DNS zone, certificate and listeners, and those of `art-cbt.kfirs.com`.
-3. Production's HTTPRoute takes all these names. The Caddyfile already serves `adikfir.com`, and redirects its `www` and the old address to it.
-4. Once the owner approves the new site, the hub's DNS records of the old address move off Wix, and it redirects.
-5. The Wix subscription is cancelled.
+1. The pages merge. They answer at `/adi-clinic/` on previews and on the live domains.
+2. [The hub](https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx) gets the DNS zone, certificate and listeners of `adikfir.com`, and those of `art-cbt.kfirs.com`. Production's HTTPRoute takes both names, and the site is live at `adikfir.com`.
+3. The owner approves the site. The hub's DNS records of the old address move off Wix, and it redirects.
+4. `art-cbt.com` and `xn----4hchlfds6dwbl.com` get their DNS zones on the hub, then their nameservers, then their listeners and certificates, which a DNS challenge in those zones issues.
+5. Only then, in one merge, does the site move to `art-cbt.com`: production's HTTPRoute takes the new names, which the hub's policy refuses before step 4, the canonical links name it, and every other domain redirects to it.
+6. The Wix subscription is cancelled.
