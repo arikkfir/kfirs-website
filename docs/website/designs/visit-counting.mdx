@@ -1,0 +1,52 @@
+---
+title: Counting visits
+description: How the sites count visits with Google Analytics, only once a visitor agrees, and what never reaches Google.
+---
+
+The owner wants to know how many people visit each site, where they come from and what they read (2026-12-28, [KFIRS-832](https://cobranch.app/kfirs/issues/KFIRS-832)). Each of the four sites counts its visits in a Google Analytics property of its own, once the visitor agrees.
+
+| Site            | Property       | Measurement ID |
+|-----------------|----------------|----------------|
+| `www.kfirs.com` | `kfirs.com`    | `G-JCFCEMMMBX` |
+| `arikkfir.dev`  | `arikkfir.dev` | `G-D12069W3W6` |
+| `arikkfir.me`   | `arikkfir.me`  | `G-W08646JEJZ` |
+| `art-cbt.com`   | `art-cbt.com`  | `G-3FFPN28GCQ` |
+
+The properties are in the Analytics account `KFIRS`, each linked to its domain in Search Console. A domain that only redirects needs none: its visitors are counted where they land. A measurement ID is public, as every page that uses it shows it.
+
+## Design
+
+```mermaid
+flowchart TD
+  P["A page loads analytics.js"] --> H{"One of the four<br/>live hosts?"}
+  H -->|"no, such as a preview"| N["Nothing"]
+  H -->|yes| A{"The visitor's<br/>saved answer"}
+  A -->|none| B["The banner asks"]
+  A -->|declined| N
+  A -->|accepted| G["Google's script loads<br/>and reports the visit"]
+  B -->|Accept| G
+  B -->|Decline| N
+  F["Cookies, in the footer"] --> B
+```
+
+- **One script.** `analytics.js` is shared, like `theme.js`. It picks the property by the host, writes the banner in the page's language, and adds the footer's button. The 404 pages don't load it.
+- **The answer** is kept in the browser's local storage, by site. Declining after accepting stops the reports at once and deletes Google's cookies.
+- **The policy.** The Caddyfile's Content-Security-Policy allows the hosts [Google's guide](https://developers.google.com/tag-platform/security/guides/csp) names for Analytics without advertising, and nothing else from outside.
+- **No advertising.** Google signals and ad personalization are off, and consent for advertising is denied, whatever a property's settings say.
+
+## What a visitor writes to the clinic
+
+The clinic's page puts the visitor's name, and what they want help with, in its WhatsApp and email links ([its design](adi-clinic.mdx)). Analytics reports the full address of every link out that is clicked, which would send that to Google. So `analytics.js` stops clicks on WhatsApp and email links from reaching Google's listener, on every site. The price: those clicks aren't counted.
+
+## Decisions
+
+| Decision                                            | Why                                                                                              | Rejected                                                                                                   |
+|-----------------------------------------------------|--------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
+| Google's script loads only after the visitor agrees | Nothing about someone who hasn't agreed reaches Google, which matters most on a therapist's site | Loading it at once with consent denied, which still sends Google a report without cookies                  |
+| A banner of our own                                 | A few lines, in the sites' look and languages, with nothing else to load                         | A consent service: another outside script, for one question                                                |
+| Accept and Decline look the same                    | The answer is the visitor's                                                                      | A bright Accept beside a faint Decline                                                                     |
+| The guard is in the script                          | It holds whatever the property's settings are                                                    | Turning off outbound clicks in the property, which anyone can turn on again without knowing why it was off |
+
+## Failure modes and rollout
+
+Without the script, or with Google blocked, the pages work as before. Visitors who decline or block Google aren't counted, so the numbers are lower than the real ones. If Google starts to listen for clicks before they reach the page's body, the guard stops working: after a change to `analytics.js`, click the clinic's WhatsApp link with the browser's network panel open, and check that no request to `google-analytics.com` carries the message. Reverting the merge removes all of it.

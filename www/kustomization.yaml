@@ -22,6 +22,7 @@ configMapGenerator:
       - site/arikkfir-dev.css
       - site/arikkfir-me.css
       - site/theme.js
+      - site/analytics.js
       - site/robots.txt
     options:
       labels:

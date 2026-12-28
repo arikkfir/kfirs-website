@@ -197,6 +197,16 @@ nav .nav-cta { color: var(--hero-text); border: 1px solid rgb(255 255 255 / 22%)
 .social:hover { color: var(--accent); }
 .social svg { width: 18px; height: 18px; fill: currentColor; }
 
+/* analytics.js's question about Google Analytics, and the footer's button that asks it again */
+.consent {
+  position: fixed; z-index: 6; inset-inline: 16px; bottom: 16px; max-width: 560px; padding: 18px 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); font-size: .95rem;
+}
+.consent p { margin: 0; }
+.consent .actions { margin-top: 14px; }
+.consent .btn { flex: 1; min-height: 42px; font: inherit; font-weight: 600; cursor: pointer; }
+.consent-reopen { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
 /* Hebrew: letters take no tracking, and the page's Latin names keep their own direction. */
 :lang(he) :is(h1, h2, h3, .kicker, .when, .tag) { letter-spacing: 0; }
 
