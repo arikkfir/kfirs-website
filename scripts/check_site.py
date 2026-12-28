@@ -40,7 +40,9 @@ def broken_links(site: pathlib.Path) -> list[str]:
             if url.scheme or url.netloc or not url.path:
                 continue
             path = url.path if url.path.startswith("/") else "/" + str((page.parent / url.path).relative_to(site))
-            if not served(site, path):
+            # A domain's own pages come first, then what the sites share.
+            site_directory = site / page.relative_to(site).parts[0]
+            if not served(site_directory, path) and not served(site, path):
                 problems.append(f"{page.relative_to(site)}: {link} names no file of the site")
     return problems
 
