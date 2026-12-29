@@ -16,7 +16,8 @@ flowchart LR
   W & M & T --> A(("Adi"))
 ```
 
-- **Languages.** Hebrew is the default, at `/`. English is at `/en`.
+- **Languages.** Hebrew is the default, at `/`. English is at `/en`, and at `-en` after the path of any other page.
+- **Pages.** The home page tells all of it in short. `/cbt`, `/art-therapy`, `/children` and `/anxiety` each answer one thing people search for, and end with the same ways to get in touch, whose message fits the page. They link to one another and from the home page.
 - **Light and dark.** The page follows the system, and the header's selector picks one, through the sites' shared `theme.js`.
 - **Look.** Everything comes from Adi's logo: its teal watercolour, its gold rings and its origami bird. The rings around the photo open and close at the pace of a slow breath, and stand still for visitors who ask for less motion. In the CBT drawing the rings are the circle of thoughts, feelings and actions, and the bird leaves where it opens.
 - **Getting in touch.** `contact.js` writes a message from what the visitor picks, and puts it in the WhatsApp and email links. Without the script, the links carry a general message. On a phone, a bar with WhatsApp, a call and email stays at the bottom.
@@ -29,6 +30,7 @@ flowchart LR
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
 | The message goes from the visitor's own WhatsApp or email                                                                                                                                                                                                      | That someone looks for therapy is sensitive: the site never receives it, so it can't leak or be lost | A form that a server sends on: it would hold health information, and need upkeep                             |
 | A stylesheet of its own                                                                                                                                                                                                                                        | The other sites look like software. A clinic shouldn't                                               | Overriding most of `style.css`                                                                               |
+| A page for each topic beside the home page (owner, 2026-12-29, [KFIRS-867](https://cobranch.app/kfirs/issues/KFIRS-867)) | People search for one thing, and one page that touches on all of them matches none well | Splitting the home page, which visitors who come for the clinic itself read whole |
 | Fonts served by the site                                                                                                                                                                                                                                       | Few systems have a good Hebrew serif, and the fonts send no request to another origin                | System fonts; Google Fonts, which would learn who visits without asking them                                 |
 | Watercolours made for the site                                                                                                                                                                                                                                 | They belong to it                                                                                    | The old page's stock pictures, which came with Wix                                                           |
 | `art-cbt.com` is the main address, the one the pages' canonical links name (owner, 2026-12-28, [KFIRS-828](https://cobranch.app/kfirs/issues/KFIRS-828))                                                                                                       | It says what the therapy is, and carries on the name of the old address, `art-cbt.kfirs.com`         | `adikfir.com`, the main address on the site's first day                                                      |
@@ -37,6 +39,7 @@ flowchart LR
 ## Security and failure modes
 
 - The policy allows fonts from the site itself, besides what it allowed before. Nothing loads from another origin until the visitor agrees to be counted by Google Analytics, which then never gets the message they write ([design](visit-counting.mdx)). The browser stores the visitor's theme and that answer, and Google's cookies once they accept.
+- The pages promise no result, and send questions of medication and of new physical symptoms to a doctor. Adi approves their text before it goes live.
 - The footer says the clinic is not an emergency service, and names whom to call.
 
 ## Rollout

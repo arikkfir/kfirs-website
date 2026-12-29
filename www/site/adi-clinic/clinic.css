@@ -52,6 +52,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .brand .bird { width: 38px; color: var(--teal); }
 .top nav { display: flex; gap: 24px; }
 .top nav a, .lang { color: var(--ink); text-decoration: none; font-size: 1.0625rem; white-space: nowrap; }
+.top nav a[aria-current] { color: var(--teal); font-weight: 600; }
 .top nav a:hover, .lang:hover { color: var(--teal); text-decoration: underline; }
 .lang { font-weight: 600; padding: 10px 4px; }
 .theme { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
@@ -152,6 +153,24 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .send dd a { display: inline-block; margin-inline-end: 16px; }
 .near { color: var(--soft); }
 
+/* The pages on one topic each: CBT, art therapy, children, anxiety */
+.topic { padding-bottom: clamp(56px, 7vw, 96px); }
+.topic h1 { font-size: clamp(2.4rem, 4.6vw, 3.75rem); }
+.topic .portrait { width: min(440px, 100%); margin-inline: auto; }
+.topic .breath { position: static; }
+.flock { width: min(400px, 100%); margin-inline: auto; fill: none; stroke: var(--teal); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.flock path + path { stroke: var(--gold); stroke-width: 3.4; }
+.prose { width: min(720px, 100% - 48px); margin-inline: auto; padding-bottom: clamp(56px, 7vw, 96px); }
+.prose section + section { margin-top: clamp(48px, 6vw, 72px); }
+.prose h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); margin-bottom: 18px; }
+.prose .planes { max-width: none; }
+.faq > div { padding: 18px 0; border-top: 1px solid var(--line); }
+.faq dt { font: 500 1.35rem/1.35 var(--display); margin-bottom: 6px; }
+.more ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); padding-bottom: clamp(64px, 8vw, 112px); }
+.more li { padding-top: 18px; border-top: 1.5px solid var(--gold); }
+.more a { font: 500 1.4rem/1.3 var(--display); }
+.more p { margin: 8px 0 0; color: var(--soft); }
+
 .foot { padding-block: 40px 56px; font-size: 1.0625rem; color: var(--soft); }
 .foot p + p a { margin-inline-start: 16px; }
 
@@ -174,14 +193,17 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 @media (max-width: 780px) {
   .wrap { width: calc(100% - 40px); }
   .top-row { min-height: 64px; gap: 14px; }
-  .hero, .approach, .steps, .about, .contact-grid { grid-template-columns: 1fr; }
+  .hero, .approach, .steps, .about, .contact-grid, .more ul { grid-template-columns: 1fr; }
+  .prose { width: calc(100% - 40px); }
+  .topic > :not(.hero-text) { width: min(260px, 72%); }
+  .topic .portrait { width: min(260px, 72%); }
   .hero { gap: 40px; }
   .portrait { order: -1; width: min(340px, 88%); margin-inline: auto; }
   .approach + .approach > :first-child { order: 0; }
   .loop, .paint { width: min(330px, 92%); }
   .steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 20px; }
   .steps li::before { grid-row: 1 / 3; margin: 0; }
-  .hero .btn, .send .btn { flex: 1 1 100%; }
+  .hero .btn, .send .btn, .contact .btn { flex: 1 1 100%; }
   .foot { padding-bottom: 110px; }
   .consent { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .bar { position: fixed; inset-inline: 0; bottom: 0; z-index: 6; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--raised); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
