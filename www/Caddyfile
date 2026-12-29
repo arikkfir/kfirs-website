@@ -19,7 +19,7 @@
 	}
 
 	# The other domains live at the bare domain: labels count from the right.
-	@www host www.arikkfir.me www.arikkfir.dev
+	@www host www.arikkfir.me www.arikkfir.dev www.getmaxwell.app
 	handle @www {
 		redir https://{labels.1}.{labels.0}{uri} permanent
 	}
@@ -47,6 +47,7 @@
 		arikkfir.dev arikkfir-dev
 		arikkfir.me arikkfir-me
 		art-cbt.com adi-clinic
+		getmaxwell.app maxwell
 		default kfirs-com
 	}
 
@@ -79,7 +80,7 @@
 
 	# A page answers with or without its .html, as it did on GitHub Pages: /about and /about.html. The styles are in
 	# shared, for every site. The last path is a preview's, whose one host serves the other sites at /arikkfir-dev/,
-	# /arikkfir-me/ and /adi-clinic/.
+	# /arikkfir-me/, /adi-clinic/ and /maxwell/.
 	handle {
 		root * /srv
 		try_files /{site_directory}{path} /{site_directory}{path}/index.html /{site_directory}{path}.html /shared{path} {path}.html
