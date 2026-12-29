@@ -13,7 +13,7 @@ This repository is hosted on Cobranch, and its changes go through Cobranch's bra
 | `www/site/arikkfir-dev/` | The pages of `arikkfir.dev`                                                                                                                    |
 | `www/site/arikkfir-me/`  | The pages of `arikkfir.me`                                                                                                                     |
 | `www/site/adi-clinic/`   | The pages of `art-cbt.com`, with a stylesheet, fonts, images and a script of their own                                                         |
-| `www/site/maxwell/`      | The pages of `getmaxwell.app`, with a stylesheet, fonts and an icon of their own                                                               |
+| `www/site/maxwell/`      | The pages of `getmaxwell.app`, with a stylesheet, fonts, an icon and a script of their own                                                     |
 | `www/site/assets/`       | The logo, the icon and the photo the pages show                                                                                                |
 | `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                                                        |
 | `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves each domain its site on port 8080, and redirects the names that have none                          |

@@ -80,6 +80,7 @@ configMapGenerator:
       - site/maxwell/index.html
       - site/maxwell/inter-latin.woff2
       - site/maxwell/maxwell.css
+      - site/maxwell/releases.js
       - site/maxwell/space-grotesk-latin.woff2
     options:
       labels:

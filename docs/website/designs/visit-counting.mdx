@@ -31,7 +31,7 @@ flowchart TD
 
 - **One script.** `analytics.js` is shared, like `theme.js`. It picks the property by the host, writes the banner in the page's language, and adds the footer's button. The 404 pages don't load it.
 - **The answer** is kept in the browser's local storage, by site. Declining after accepting stops the reports at once and deletes Google's cookies.
-- **The policy.** The Caddyfile's Content-Security-Policy allows the hosts [Google's guide](https://developers.google.com/tag-platform/security/guides/csp) names for Analytics without advertising, and nothing else from outside. Where the guide allows all of `google.com`, the policy allows only Analytics' own hosts there: with advertising off, visits go to `google-analytics.com`.
+- **The policy.** The Caddyfile's Content-Security-Policy allows the hosts [Google's guide](https://developers.google.com/tag-platform/security/guides/csp) names for Analytics without advertising, and nothing else from outside but [Maxwell's releases](maxwell.mdx). Where the guide allows all of `google.com`, the policy allows only Analytics' own hosts there: with advertising off, visits go to `google-analytics.com`.
 - **No advertising.** Google signals and ad personalization are off, and consent for advertising is denied, whatever a property's settings say.
 
 ## What a visitor writes to the clinic
