@@ -9,7 +9,7 @@ description: What each of the website's domains is for, and how one Caddy serves
 |------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
 | `www.kfirs.com`  | A business that wants to use AI, or needs software built                 | KFIRS, the AI and software house: services, how a project goes, its own products. It says "we"    |
 | `arikkfir.dev`   | A company looking for a consultant, an engineering leader or an engineer | Arik Kfir, for hire: expertise, ways to engage, track record, patents. It says "I"                |
-| `arikkfir.me`    | Anyone curious about Arik                                                | A personal hello: a photo, the story, a few achievements, side projects. It sells nothing         |
+| `arikkfir.me`    | Anyone curious about Arik                                                | A personal hello: a photo, the story, a few achievements, side projects. It takes donations       |
 | `art-cbt.com`    | Someone looking for a therapist, for themselves or their child           | Adi Kfir's clinic, in Hebrew first ([its own design](adi-clinic.mdx))                             |
 | `getmaxwell.app` | Someone with a Pixel and a Mac                                           | Maxwell: what works, how to get it, how to support it, in English ([its own design](maxwell.mdx)) |
 | `arikkfir.com`   |                                                                          | Redirects to `arikkfir.dev`                                                                       |
@@ -36,6 +36,7 @@ flowchart LR
 - **Files.** Each site is a directory of `www/site/`, named after its domain, and a ConfigMap of its own ([KFIRS-826](https://cobranch.app/kfirs/issues/KFIRS-826)). The files they share sit beside those directories. Caddy looks for a path in the domain's own directory first, then among the shared files.
 - **Pages.** Each site has a 404 page, and each page names its own domain as canonical. `www.kfirs.com`, `arikkfir.dev` and `arikkfir.me` have an English page and a Hebrew one at `/he`, whose footer links to the other two. The clinic's and Maxwell's pages are in their own designs.
 - **Look.** Those three sites share `style.css`. `arikkfir.dev` changes its colours. `arikkfir.me` is warm and light, so that it doesn't read as another sales page.
+- **Donate.** `arikkfir.me`'s header has the Donate menu of Maxwell's page, with the same three links ([how it works](maxwell.mdx), [KFIRS-873](https://cobranch.app/kfirs/issues/KFIRS-873)). On a phone it opens at the edge of the screen, and the narrowest phones drop "Say hi" from the header to make room, since the same button is right below.
 - **Previews.** A branch has one host, so its preview serves the other sites under a directory each. The same paths answer on the live domains too, where the canonical links keep search engines off them.
 
 ## Decisions

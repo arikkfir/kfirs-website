@@ -41,3 +41,40 @@ nav .nav-cta, .theme { border-color: color-mix(in srgb, var(--text) 25%, transpa
 .tinkering p { margin: 0; color: var(--muted); }
 
 .contact-box .work-link { margin: 20px 0 0; }
+
+/* The Donate menu opens on hover and on focus, so it needs no script. The item is as tall as the header, so the
+   pointer crosses no gap on its way to the links. */
+.donate { position: relative; display: flex; align-items: center; height: 64px; }
+.donate button { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--hero-muted); font: inherit; font-size: .95rem; cursor: pointer; }
+.donate:is(:hover, :focus-within) button { color: var(--hero-text); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.donate svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.donate-menu {
+  visibility: hidden; opacity: 0; position: absolute; inset-inline-end: 0; top: 100%; width: 270px; margin: 0; padding: 6px; list-style: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: opacity .12s;
+}
+.donate:is(:hover, :focus-within) .donate-menu { visibility: visible; opacity: 1; }
+nav .donate-menu a { display: grid; color: var(--text); font-weight: 600; }
+.donate-menu small { color: var(--muted); font-weight: 400; }
+
+/* With Donate, the links to the page's sections need more room than style.css leaves them. */
+@media (max-width: 760px) {
+  nav > a:not(.nav-cta) { display: none; }
+}
+
+@media (max-width: 640px) {
+  .header-row { gap: 8px; }
+  nav { gap: 2px; white-space: nowrap; }
+  nav .nav-cta, .donate button { padding-inline: 6px; }
+  .theme { margin-inline-start: 4px; }
+  .donate { position: static; }
+  .donate svg { display: none; }
+  .donate-menu { inset-inline-end: 16px; }
+}
+
+@media (max-width: 350px) {
+  nav .nav-cta { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donate-menu { transition: none; }
+}
