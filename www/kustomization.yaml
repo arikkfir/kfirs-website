@@ -72,6 +72,18 @@ configMapGenerator:
     options:
       labels:
         app.kubernetes.io/name: website
+  - name: website-maxwell
+    files:
+      - site/maxwell/404.html
+      - site/maxwell/fonts-license.txt
+      - site/maxwell/icon.svg
+      - site/maxwell/index.html
+      - site/maxwell/inter-latin.woff2
+      - site/maxwell/maxwell.css
+      - site/maxwell/space-grotesk-latin.woff2
+    options:
+      labels:
+        app.kubernetes.io/name: website
   - name: website-assets
     files:
       - site/assets/logo.png

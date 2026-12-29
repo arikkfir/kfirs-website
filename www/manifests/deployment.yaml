@@ -105,6 +105,9 @@ spec:
             - name: adi-clinic
               mountPath: /srv/adi-clinic
               readOnly: true
+            - name: maxwell
+              mountPath: /srv/maxwell
+              readOnly: true
             - name: assets
               mountPath: /srv/assets
               readOnly: true
@@ -135,6 +138,9 @@ spec:
         - name: adi-clinic
           configMap:
             name: website-adi-clinic
+        - name: maxwell
+          configMap:
+            name: website-maxwell
         - name: assets
           configMap:
             name: website-assets
