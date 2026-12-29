@@ -1,6 +1,6 @@
 ---
 title: Maxwell's site
-description: What getmaxwell.app is for, how it looks, how its Donate menu works, and what it waits for to go live.
+description: What getmaxwell.app is for, how it looks, how its Donate menu works, and where its download and list of versions come from.
 ---
 
 `getmaxwell.app` presents [Maxwell](https://cobranch.app/kfirs/maxwell), which makes a Pixel and a Mac work together, to people who may want to use it (owner, 2026-12-29, [KFIRS-871](https://cobranch.app/kfirs/issues/KFIRS-871)). It says what works today and what is still to come, leads to the published versions and the source, and lets a visitor support the project. It is one of [the website's sites](three-sites.mdx), served by the same Caddy.
@@ -9,14 +9,16 @@ description: What getmaxwell.app is for, how it looks, how its Donate menu works
 
 ```mermaid
 flowchart LR
-  V(("visitor")) --> P["getmaxwell.app<br/>one page, no script"]
+  V(("visitor")) --> P["getmaxwell.app<br/>one page"]
   P -->|"Donate, on hover or focus"| D["GitHub Sponsors<br/>Ko-fi<br/>PayPal"]
-  P -->|"Get Maxwell"| R["published versions<br/>none yet: build from source"]
+  P -->|"Get Maxwell"| R[("bucket arikkfir-maxwell<br/>newest and earlier versions")]
+  M["a merge into kfirs/maxwell"] -->|"publishes"| R
   P -->|"links"| L["source on cobranch.app<br/>cobranch.dev<br/>arikkfir.dev"]
 ```
 
 - **State of each feature.** A card says "Works today", "Being designed" or "Planned". [Maxwell's plan](https://cobranch.app/kfirs/maxwell/blob/main/docs/maxwell/designs/plan.mdx) is where a state comes from: a feature that ships changes its card here.
 - **Donate.** The menu is styles alone. It opens when the pointer is on the button, and when the button or one of its links has the focus, which covers a keyboard and a touch. The menu's padding bridges the gap to the button, so the pointer doesn't lose it on the way. It is in the header, and in the band above the footer, where it opens upwards.
+- **Download.** The button links to the bucket's `latest/Maxwell.dmg`, which every release of Maxwell replaces ([its releases](https://cobranch.app/kfirs/maxwell/blob/main/docs/maxwell/designs/releases.mdx)), so it needs no script and no change here. `releases.js` then adds the newest version's number, date, size and commit, and up to ten earlier ones, which it finds in the bucket's own list. Beside it, the page says how to open an app that Apple hasn't notarized ([KFIRS-877](https://cobranch.app/kfirs/issues/KFIRS-877)).
 - **Look.** A stylesheet of its own, light, or dark where the system is, with Space Grotesk and Inter served by the site.
 - **Files.** Everything is in `www/site/maxwell/`, linked as `/maxwell/…`, which answers on the domain and on a preview alike.
 
@@ -26,13 +28,13 @@ flowchart LR
 |-------------------------------------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------|
 | In this repository, not Maxwell's               | The sites share one Deployment, its checks, its previews and its delivery ([three sites](three-sites.mdx#decisions)) | A Deployment, a namespace and policies of its own in the hub, for one page |
 | GitHub Sponsors, Ko-fi and PayPal               | All three pay out to Israel: GitHub to a bank account, Ko-fi through PayPal                                          | Buy Me a Coffee, which pays out through Stripe alone                       |
-| No download button until a version is published | A button that leads to no file is a broken promise                                                                   | The placeholders of the first design                                       |
+| The visitor's browser reads the versions        | A release shows at once, and Maxwell's delivery needs nothing of this repository                                     | A list written into the page, which each release would have to change      |
 | English alone                                   | Its readers are owners of a Pixel and a Mac anywhere                                                                 | A Hebrew page, as the owner's own sites have                               |
 | Visits aren't counted                           | It needs a Google Analytics property of its own, which nobody asked for ([visit counting](visit-counting.mdx))       | Counting them under another site's                                         |
 
 ## Security and failure modes
 
-The page runs no script and loads nothing from another origin, under the Caddyfile's policy. A donation happens on the platform's own site, so nothing about it reaches ours. If a platform's page moves, its link breaks in the page's two menus, and in the menus of [arikkfir.me](three-sites.mdx)'s two pages.
+The page runs one script, of its own, and reads one other origin: Maxwell's bucket, whose two addresses are all that the Caddyfile's policy adds. What it reads is shown as text, never as HTML. If the bucket can't be read, the button still downloads the newest version, and the page shows neither its number nor the earlier ones. If only the list can't be, just the earlier ones are missing, and an earlier release that can't be read hides itself alone. The bucket lists 1,000 releases at a time, by name, and the page reads the first 1,000: past that, it may miss recent ones among the earlier versions, but never the newest. A donation happens on the platform's own site, so nothing about it reaches ours. If a platform's page moves, its link breaks in the page's two menus, and in the menus of [arikkfir.me](three-sites.mdx)'s two pages.
 
 ## Rollout
 
@@ -40,4 +42,4 @@ The page runs no script and loads nothing from another origin, under the Caddyfi
 2. [The hub](https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx) gets the domain's DNS zone, then its nameservers, then its certificate, its listeners and their place in the policy on the website's routes.
 3. Maxwell's repository becomes public under the AGPL-3.0 (owner, 2026-12-29, [KFIRS-872](https://cobranch.app/kfirs/issues/KFIRS-872)), since the page calls it open source and links it.
 4. Production gets HTTPRoute `maxwell`, for `getmaxwell.app` and `www.getmaxwell.app`, which the hub's policy refuses before step 2, and the site is live. It is a route of its own because the other sites' has 16 hostnames, the most a route takes.
-5. Once Maxwell's delivery publishes versions, they are listed under "Get Maxwell".
+5. Maxwell's delivery publishes its first version, and only then does the page offer the download: a button that leads to no file is a broken promise.

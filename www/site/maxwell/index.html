@@ -12,6 +12,7 @@
   <meta property="og:description" content="Maxwell makes a Google Pixel and a Mac work together: take calls on the Mac and share the clipboard, over your own Wi-Fi.">
   <link rel="icon" href="/maxwell/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/maxwell/maxwell.css">
+  <script src="/maxwell/releases.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -94,11 +95,23 @@
 
     <section id="get" class="raised">
       <div class="wrap section">
-        <div class="section-head"><h2>Get Maxwell</h2></div>
-        <div class="versions">
-          <div><h3>The first download is on its way</h3><p>Each published version will be listed here, with what changed and its disk image. Until then, you can build Maxwell from its source on a Mac with macOS 14.4 or later.</p></div>
-          <a class="btn" href="https://cobranch.app/kfirs/maxwell">Build it from source</a>
+        <div class="section-head">
+          <h2>Get Maxwell</h2>
+          <p class="lede">For a Mac with Apple silicon and macOS 14.4 or later.</p>
         </div>
+        <div class="versions">
+          <div><h3 id="newest-title">The newest version</h3><p id="newest-facts">A disk image with the app.</p></div>
+          <a class="btn btn-main" href="https://storage.googleapis.com/arikkfir-maxwell/latest/Maxwell.dmg">Download for Mac</a>
+        </div>
+        <div class="first-open">
+          <h3>The first time you open it</h3>
+          <p>macOS blocks Maxwell once, because Apple hasn’t checked it: that takes a paid developer account. After you try to open it, go to System Settings, then Privacy &amp; Security, scroll down to Security and press <b>Open Anyway</b>.</p>
+        </div>
+        <details class="earlier" id="earlier" hidden>
+          <summary>Earlier versions</summary>
+          <ul id="earlier-list"></ul>
+        </details>
+        <p class="fine">Or <a href="https://cobranch.app/kfirs/maxwell">build it from its source</a>.</p>
       </div>
     </section>
 
