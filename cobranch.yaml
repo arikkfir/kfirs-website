@@ -38,7 +38,7 @@ delivery:
   # delivers there as the account it makes there, kfirs-website/website, bound to admin there alone (ENG-445,
   # https://docs.dev.kfirs.com/delivery/designs/cobranch-jobs.md#environments-namespaces). The hub routes
   # www.kfirs.com and kfirs.com, and arikkfir.me, arikkfir.com, arikkfir.dev,
-  # adikfir.com, art-cbt.com, xn----4hchlfds6dwbl.com and art-cbt.kfirs.com with their www, to it.
+  # adikfir.com, art-cbt.com, xn----4hchlfds6dwbl.com, getmaxwell.app and art-cbt.kfirs.com with their www, to it.
   environments:
     production:
       branches: [main]

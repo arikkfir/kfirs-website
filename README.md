@@ -1,27 +1,27 @@
 # KFIRS website
 
-Five static sites, served by one Caddy, each in English and Hebrew but the last ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; [arikkfir.me](https://arikkfir.me) is Arik's personal site; [art-cbt.com](https://art-cbt.com) presents Adi Kfir's clinic ([its design](docs/website/designs/adi-clinic.mdx)); and `getmaxwell.app`, not live yet, presents Maxwell ([its design](docs/website/designs/maxwell.mdx)). [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
+Five static sites, served by one Caddy, each in English and Hebrew but the last ([the design](docs/website/designs/three-sites.mdx)): [www.kfirs.com](https://www.kfirs.com) presents KFIRS, the AI and software house, to businesses; [arikkfir.dev](https://arikkfir.dev) presents Arik Kfir, consultant, director, manager and engineer; [arikkfir.me](https://arikkfir.me) is Arik's personal site; [art-cbt.com](https://art-cbt.com) presents Adi Kfir's clinic ([its design](docs/website/designs/adi-clinic.mdx)); and [getmaxwell.app](https://getmaxwell.app) presents Maxwell ([its design](docs/website/designs/maxwell.mdx)). [arikkfir.com](https://arikkfir.com) redirects to arikkfir.dev. www.kfirs.com moved here from GitHub Pages in November 2026; the family pages and blog it had then redirect to the home page.
 
 This repository is hosted on Cobranch, and its changes go through Cobranch's branches, jobs and delivery.
 
 ## Layout
 
-| Path                     | What it holds                                                                                                                                 |
-|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| `www/site/`              | A directory for each site, of static files with no build step, beside the styles and the scripts they share                                   |
-| `www/site/kfirs-com/`    | The pages of `www.kfirs.com`                                                                                                                  |
-| `www/site/arikkfir-dev/` | The pages of `arikkfir.dev`                                                                                                                   |
-| `www/site/arikkfir-me/`  | The pages of `arikkfir.me`                                                                                                                    |
-| `www/site/adi-clinic/`   | The pages of `art-cbt.com`, with a stylesheet, fonts, images and a script of their own                                                        |
-| `www/site/maxwell/`      | The pages of `getmaxwell.app`, with a stylesheet, fonts and an icon of their own                                                              |
-| `www/site/assets/`       | The logo, the icon and the photo the pages show                                                                                               |
-| `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                                                       |
-| `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves each domain its site on port 8080, and redirects the names that have none                         |
-| `www/kustomization.yaml` | What delivery applies to every environment: the Caddy and its ConfigMaps of the sites' files                                                  |
-| `www/manifests/`         | The Deployment, Service, PodDisruptionBudget and NetworkPolicy                                                                                |
-| `routes/<environment>/`  | Each environment's HTTPRoute: production's for `www.kfirs.com`, `kfirs.com` and the other domains, preview's for `<branch>.preview.kfirs.com` |
-| `scripts/check_site.py`  | Job `ci/site`'s check: every local link resolves, every file is in a ConfigMap                                                                |
-| `cobranch.yaml`          | The job `main` requires, the delivery environments, and the roots each applies                                                                |
+| Path                     | What it holds                                                                                                                                  |
+|--------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| `www/site/`              | A directory for each site, of static files with no build step, beside the styles and the scripts they share                                    |
+| `www/site/kfirs-com/`    | The pages of `www.kfirs.com`                                                                                                                   |
+| `www/site/arikkfir-dev/` | The pages of `arikkfir.dev`                                                                                                                    |
+| `www/site/arikkfir-me/`  | The pages of `arikkfir.me`                                                                                                                     |
+| `www/site/adi-clinic/`   | The pages of `art-cbt.com`, with a stylesheet, fonts, images and a script of their own                                                         |
+| `www/site/maxwell/`      | The pages of `getmaxwell.app`, with a stylesheet, fonts and an icon of their own                                                               |
+| `www/site/assets/`       | The logo, the icon and the photo the pages show                                                                                                |
+| `www/site/charts/`       | The Helm repository of traefik-google-oidc-auth, kept from GitHub Pages                                                                        |
+| `www/Caddyfile`          | How [Caddy](https://caddyserver.com) serves each domain its site on port 8080, and redirects the names that have none                          |
+| `www/kustomization.yaml` | What delivery applies to every environment: the Caddy and its ConfigMaps of the sites' files                                                   |
+| `www/manifests/`         | The Deployment, Service, PodDisruptionBudget and NetworkPolicy                                                                                 |
+| `routes/<environment>/`  | Each environment's HTTPRoutes: production's for `www.kfirs.com`, `kfirs.com` and the other domains, preview's for `<branch>.preview.kfirs.com` |
+| `scripts/check_site.py`  | Job `ci/site`'s check: every local link resolves, every file is in a ConfigMap                                                                 |
+| `cobranch.yaml`          | The job `main` requires, the delivery environments, and the roots each applies                                                                 |
 
 ## Changing the site
 
