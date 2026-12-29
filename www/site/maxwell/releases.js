@@ -52,9 +52,14 @@
         return Date.parse(b.timeCreated) - Date.parse(a.timeCreated);
       });
       return Promise.all(objects.slice(0, maxEarlierCount).map(function (object) {
-        return fetchJSON(bucketURL + object.name);
+        return fetchJSON(bucketURL + object.name).catch(function (err) {
+          // One release that can't be read hides itself, not the others.
+          console.error("reading one of Maxwell's releases:", err);
+          return null;
+        });
       }));
-    }).then(function (releases) {
+    }).then(function (results) {
+      var releases = results.filter(Boolean);
       document.getElementById("earlier-list").replaceChildren(...releases.map(earlierItem));
       document.getElementById("earlier").hidden = releases.length === 0;
     });

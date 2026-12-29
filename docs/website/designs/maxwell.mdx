@@ -34,7 +34,7 @@ flowchart LR
 
 ## Security and failure modes
 
-The page runs one script, of its own, and reads one other origin: Maxwell's bucket, whose two addresses are all that the Caddyfile's policy adds. What it reads is shown as text, never as HTML. If the bucket's list can't be read, the button still downloads the newest version, and the page shows neither its number nor the earlier ones. The bucket lists 1,000 releases at a time, by name, and the page reads the first 1,000: past that, it may miss recent ones among the earlier versions, but never the newest. A donation happens on the platform's own site, so nothing about it reaches ours. If a platform's page moves, its link breaks in the page's two menus, and in the menus of [arikkfir.me](three-sites.mdx)'s two pages.
+The page runs one script, of its own, and reads one other origin: Maxwell's bucket, whose two addresses are all that the Caddyfile's policy adds. What it reads is shown as text, never as HTML. If the bucket can't be read, the button still downloads the newest version, and the page shows neither its number nor the earlier ones. If only the list can't be, just the earlier ones are missing, and an earlier release that can't be read hides itself alone. The bucket lists 1,000 releases at a time, by name, and the page reads the first 1,000: past that, it may miss recent ones among the earlier versions, but never the newest. A donation happens on the platform's own site, so nothing about it reaches ours. If a platform's page moves, its link breaks in the page's two menus, and in the menus of [arikkfir.me](three-sites.mdx)'s two pages.
 
 ## Rollout
 
