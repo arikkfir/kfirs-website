@@ -20,6 +20,7 @@ flowchart LR
 - **Light and dark.** The page follows the system, and the header's selector picks one, through the sites' shared `theme.js`.
 - **Look.** Everything comes from Adi's logo: its teal watercolour, its gold rings and its origami bird. The rings around the photo open and close at the pace of a slow breath, and stand still for visitors who ask for less motion. In the CBT drawing the rings are the circle of thoughts, feelings and actions, and the bird leaves where it opens.
 - **Getting in touch.** `contact.js` writes a message from what the visitor picks, and puts it in the WhatsApp and email links. Without the script, the links carry a general message. On a phone, a bar with WhatsApp, a call and email stays at the bottom.
+- **Structured data.** Each page's head describes the clinic as a schema.org `LocalBusiness` in JSON-LD, with its address, phone and map, so that search engines connect the site to its Google Business listing. It is data, not a script, so the policy on scripts lets it be. A detail that changes on the page changes there too.
 - **Files.** The site's styles, fonts, images and script are in its own directory, linked as `/adi-clinic/…`, which answers on the domain and on a preview alike.
 
 ## Decisions
