@@ -112,8 +112,6 @@ svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-line
 .steps b { color: var(--ink); }
 .versions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
 .versions div { display: grid; gap: 6px; max-width: 560px; }
-.first-open { display: grid; gap: 6px; max-width: 660px; }
-.first-open b { color: var(--ink); }
 .earlier summary { width: fit-content; padding-block: 10px; font-weight: 600; cursor: pointer; }
 .earlier li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding-block: 12px; border-top: 1px solid var(--line); font-size: .9375rem; }
 .earlier li p { color: var(--faint); }
