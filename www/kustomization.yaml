@@ -55,8 +55,16 @@ configMapGenerator:
     files:
       - site/adi-clinic/404.html
       - site/adi-clinic/adi.jpg
+      - site/adi-clinic/anxiety-en.html
+      - site/adi-clinic/anxiety.html
+      - site/adi-clinic/art-therapy-en.html
+      - site/adi-clinic/art-therapy.html
       - site/adi-clinic/assistant-hebrew.woff2
       - site/adi-clinic/assistant-latin.woff2
+      - site/adi-clinic/cbt-en.html
+      - site/adi-clinic/cbt.html
+      - site/adi-clinic/children-en.html
+      - site/adi-clinic/children.html
       - site/adi-clinic/clinic.css
       - site/adi-clinic/contact.js
       - site/adi-clinic/en.html
