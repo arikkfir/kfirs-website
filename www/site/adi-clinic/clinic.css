@@ -167,6 +167,8 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .faq > div { padding: 18px 0; border-top: 1px solid var(--line); }
 .faq dt { font: 500 1.35rem/1.35 var(--display); margin-bottom: 6px; }
 .more ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); padding-bottom: clamp(64px, 8vw, 112px); }
+.topics { padding-top: 32px; }
+.topics ul { grid-template-columns: repeat(4, 1fr); }
 .more li { padding-top: 18px; border-top: 1.5px solid var(--gold); }
 .more a { font: 500 1.4rem/1.3 var(--display); }
 .more p { margin: 8px 0 0; color: var(--soft); }
@@ -188,12 +190,13 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 @media (max-width: 1000px) {
   .top nav { display: none; }
+  .topics ul { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 780px) {
   .wrap { width: calc(100% - 40px); }
   .top-row { min-height: 64px; gap: 14px; }
-  .hero, .approach, .steps, .about, .contact-grid, .more ul { grid-template-columns: 1fr; }
+  .hero, .approach, .steps, .about, .contact-grid, .more ul, .topics ul { grid-template-columns: 1fr; }
   .prose { width: calc(100% - 40px); }
   .topic > :not(.hero-text) { width: min(260px, 72%); }
   .topic .portrait { width: min(260px, 72%); }
