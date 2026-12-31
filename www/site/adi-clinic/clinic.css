@@ -82,10 +82,17 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .rings i:nth-child(1) { translate: 1.2% -.6%; }
 .rings i:nth-child(2) { translate: -1.4% .4%; border-width: 1px; animation-delay: .25s; }
 .rings i:nth-child(3) { translate: .2% 1.4%; border-width: 2.5px; animation-delay: .5s; }
+/* The seated photo has room above the head, so it stands in an arch, and the rings take its shape. */
+.arch { aspect-ratio: 1 / 1.2; }
+.arch .face, .arch .rings i { aspect-ratio: 800 / 1060; border-radius: 999px 999px 28px 28px; }
+.arch .face { width: 82%; height: auto; }
+.arch .rings i { width: 84%; animation-name: breathe-arch; }
+.arch .breath { bottom: -5%; }
 .breath { position: absolute; bottom: 1%; margin: 0; display: grid; font: 400 1.25rem/1 var(--display); color: var(--ink); }
 .breath span { grid-area: 1 / 1; text-align: center; opacity: 0; animation: breath-in 11s ease-in-out infinite; }
 .breath span + span { animation-name: breath-out; }
 @keyframes breathe { 0%, 100% { scale: 1; } 40%, 45% { scale: 1.17; } }
+@keyframes breathe-arch { 0%, 100% { scale: 1; } 40%, 45% { scale: 1.1; } }
 @keyframes breath-in { 0%, 42%, 100% { opacity: 0; } 8%, 34% { opacity: 1; } }
 @keyframes breath-out { 0%, 45%, 100% { opacity: 0; } 54%, 86% { opacity: 1; } }
 
@@ -153,6 +160,13 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .send dd a { display: inline-block; margin-inline-end: 16px; }
 .near { color: var(--soft); }
 
+/* A topic page ends with Adi's photo beside the ways to reach her. It fades into the band on the text's side. */
+.hello { position: relative; display: grid; align-items: center; min-height: 480px; }
+.hello > img { position: absolute; inset-block: 0; inset-inline-end: 0; width: 50%; height: 100%; object-fit: cover; object-position: 30% 20%; mask-image: linear-gradient(to left, transparent, rgb(0 0 0 / .3) 18%, #000 48%); }
+:dir(ltr) > .hello > img { width: 54%; object-position: 0 20%; mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / .3) 10%, #000 28%); }
+.hello > .wrap { position: relative; }
+.hello > .wrap > * { max-width: 46%; }
+
 /* The pages on one topic each: CBT, art therapy, children, anxiety */
 .topic { padding-bottom: clamp(56px, 7vw, 96px); }
 .topic h1 { font-size: clamp(2.4rem, 4.6vw, 3.75rem); }
@@ -201,7 +215,13 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
   .topic > :not(.hero-text) { width: min(260px, 72%); }
   .topic .portrait { width: min(260px, 72%); }
   .hero { gap: 40px; }
+  .hero:has(.arch) { gap: 56px; }
+  .hello { padding-top: 0; }
+  .hello > img, :dir(ltr) > .hello > img { position: static; width: 100%; height: auto; aspect-ratio: 5 / 4; margin-bottom: 8px; mask-image: linear-gradient(#000 70%, transparent); }
+  .hello > .wrap > * { max-width: none; }
   .portrait { order: -1; width: min(340px, 88%); margin-inline: auto; }
+  .arch { width: min(290px, 76%); }
+  .arch .breath { bottom: -13%; }
   .approach + .approach > :first-child { order: 0; }
   .loop, .paint { width: min(330px, 92%); }
   .steps li { display: grid; grid-template-columns: 56px 1fr; column-gap: 20px; }
