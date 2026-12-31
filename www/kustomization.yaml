@@ -54,7 +54,9 @@ configMapGenerator:
   - name: website-adi-clinic
     files:
       - site/adi-clinic/404.html
-      - site/adi-clinic/adi.jpg
+      - site/adi-clinic/adi-seated.avif
+      - site/adi-clinic/adi-square.jpg
+      - site/adi-clinic/adi-wide.avif
       - site/adi-clinic/anxiety-en.html
       - site/adi-clinic/anxiety.html
       - site/adi-clinic/art-therapy-en.html
