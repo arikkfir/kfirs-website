@@ -44,6 +44,7 @@ delivery:
       branches: [main]
       kubernetes:
         namespace: kfirs-website
+        serviceAccount: website
         # The hub's public Gateway admits the routes of the website's domains only from namespaces with this
         # label, which Cobranch writes when it makes the namespace.
         namespaceLabels:
@@ -55,6 +56,7 @@ delivery:
       branches: ["**", "!main"]
       kubernetes:
         namespace: kfirs-website-preview-${branch.slug}
+        serviceAccount: website
         namespaceLabels:
           pod-security.kubernetes.io/enforce: restricted
           kfirs.com/kfirs-website-preview: "true"
