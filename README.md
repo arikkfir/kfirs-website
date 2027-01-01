@@ -37,3 +37,7 @@ docker run --rm -v "$PWD/www/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11.7-alp
 ## Delivery
 
 Every push to `main` that passes `ci/site` is delivered to environment `production`, into namespace `kfirs-website` in the hub's cluster. Cobranch owns that namespace for the environment, and the hub routes `www.kfirs.com`, `kfirs.com` and the other domains to it ([the design](https://cobranch.app/kfirs/infra/blob/main/docs/designs/kfirs-website.mdx)).
+
+## License
+
+Copyright © 2026 [Arik Kfir](https://arikkfir.dev) ([KFIRS](https://kfirs.com)), licensed under the [GNU Affero General Public License, version 3](LICENSE). Whoever passes this on, or a work based on it, keeps the author's attribution in [`NOTICE`](NOTICE). The fonts keep their own, in the `fonts-license.txt` beside them.
